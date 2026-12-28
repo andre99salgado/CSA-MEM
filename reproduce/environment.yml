@@ -1,0 +1,11 @@
+# Programs used by the scripts of this folder: conda env create -f environment.yml
+name: csa-mem
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python>=3.7
+  - mafft=7.526
+  - clustalw=2.1
+  - c-compiler
+  - make

@@ -1,0 +1,13 @@
+Data set	Version	Score	Columns	Identity (%)	Conserved columns
+Primates	as downloaded	10415938	18032	76.5	7123
+Primates	after CSA-MEM	10475982	17446	77.0	7155
+Primates	random starts (average of 2)	7050480	32470	51.8	850
+Mammals	as downloaded	5066485	19221	71.1	6636
+Mammals	after CSA-MEM	5069191	18619	71.6	6625
+Mammals	random starts (average of 2)	3464205	30720	49.4	1274
+Set3	as downloaded	12942208	19964	69.4	2447
+Set3	after CSA-MEM	13093150	20141	70.4	3149
+Set3	random starts (average of 2)	8906990	33234	47.8	306
+viruses	as downloaded	273862	3966	51.3	357
+viruses	after CSA-MEM	273914	3967	51.2	348
+viruses	random starts (average of 2)	195884	5200	37.5	129

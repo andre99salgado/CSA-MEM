@@ -1,0 +1,12 @@
+Set	Genomes	Opposite strand	Same place	Marked (?)	Same place (random starts and strands)	Time (s)	Memory (MB)
+suina	8	0	8 of 8	0	8 of 8	0.6	4.8
+apes6	6	0	6 of 6	0	6 of 6	0.2	4.5
+animals10	10	1	10 of 10	0	10 of 10	0.5	4.7
+mammals22	22	0	21 of 21	0	21 of 21	1.1	6.2
+hominoidea	18	0	18 of 18	0	18 of 18	0.7	5.7
+haplorrhini	134	0	134 of 134	0	134 of 134	7.4	16.5
+eutheria	115	0	115 of 115	0	115 of 115	6.9	15.2
+mammalia	111	3	111 of 111	0	111 of 111	7.5	14.2
+tetrapoda	123	0	123 of 123	4	123 of 123	8.2	14.4
+sarcopterygii	136	2	136 of 136	1	136 of 136	9.1	15.3
+all_in_one	639	6	638 of 638	23	638 of 638	46.6	27.4
