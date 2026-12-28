@@ -14,8 +14,8 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include <limits.h>
 #include <string.h>
+#include <limits.h>
 #include "bwtindex.h"
 #include "packednumbers.h"
 
@@ -151,6 +151,7 @@ static const unsigned int inverseLetterBitMasks[ALPHABETSIZE][3] = {
 static IndexBlock *Index = NULL;
 static unsigned int bwtSize = 0; // textSize plus counting with the terminator char too
 static unsigned int numSamples = 0;
+static char isCircular = 0; // if the index is of all the rotations of the text (circular BWT, without terminator char) instead of all its suffixes
 static char *text = NULL;
 //static PackedNumberArray *packedText = NULL;
 static PackedNumberArray *packedBwt = NULL;
@@ -258,6 +259,7 @@ void FMI_FreeIndex(){
 }
 
 unsigned int FMI_GetTextSize(){
+	if( isCircular ) return bwtSize; // no terminator char in the circular BWT
 	return (bwtSize-1); // the bwtSize variable counts the terminator char too
 }
 
@@ -298,7 +300,7 @@ static __inline unsigned int GetCharIdAtBWTPos( unsigned int bwtpos ){
 	return charid;
 	/**/
 	// TODO: remove this!
-	mask = mask;
+	(void)mask;
 	/**/
 }
 
@@ -313,7 +315,7 @@ __inline char FMI_GetCharAtBWTPos( unsigned int bwtpos ){
 	return LETTERCHARS[charid]; // get letter char
 }
 
-unsigned int BitsSetCount( unsigned int bitArray ){
+static __inline unsigned int BitsSetCount( unsigned int bitArray ){
 	/*
 	while( bitArray ){
 		letterJump++; // if other equal letters exist, increase letter jump
@@ -349,7 +351,7 @@ static __inline unsigned int FMI_LetterJump( unsigned int letterId , unsigned in
 	bitArray &= ( (block->bwtBits[1]) ^ letterMasks[1] ); // keep only positions with the same 2nd bit
 	bitArray &= ( (block->bwtBits[2]) ^ letterMasks[2] ); // keep only positions with the same 3rd bit
 	letterJump = (block->letterJumpsSample[(letterId-1)]); // get last letter jump before this block (jumps for '$' are not stored, so it is (letterId-1))
-	#if defined(__GNUC__) && defined(__SSE4_2__)
+	#if defined(__GNUC__) && defined(__POPCNT__)
 		return ( letterJump + __builtin_popcount( bitArray ) );
 	#else
 		return ( letterJump + BitsSetCount( bitArray ) );
@@ -378,7 +380,7 @@ unsigned int FMI_FollowLetter( char c , unsigned int *topPointer , unsigned int 
 	bitArray &= ( (block->bwtBits[1]) ^ letterMasks[1] );
 	bitArray &= ( (block->bwtBits[2]) ^ letterMasks[2] );
 	(*topPointer) = (block->letterJumpsSample[(letterId-1)]);
-	#if defined(__GNUC__) && defined(__SSE4_2__)
+	#if defined(__GNUC__) && defined(__POPCNT__)
 		(*topPointer) += __builtin_popcount( bitArray );
 	#else
 		(*topPointer) += BitsSetCount( bitArray );
@@ -391,16 +393,18 @@ unsigned int FMI_FollowLetter( char c , unsigned int *topPointer , unsigned int 
 	bitArray &= ( (block->bwtBits[1]) ^ letterMasks[1] );
 	bitArray &= ( (block->bwtBits[2]) ^ letterMasks[2] );
 	(*bottomPointer) = (block->letterJumpsSample[(letterId-1)]);
-	#if defined(__GNUC__) && defined(__SSE4_2__)
+	#if defined(__GNUC__) && defined(__POPCNT__)
 		(*bottomPointer) += __builtin_popcount( bitArray );
 	#else
 		(*bottomPointer) += BitsSetCount( bitArray );
 	#endif
-	if( (*topPointer) > (*bottomPointer) ) return 0;
+	(*bottomPointer)++; // compare with (bottom+1) because on a circular index the first letter starts at row 0, and an empty interval there ends at row (-1)
+	if( (*topPointer) >= (*bottomPointer) ) return 0;
+	(*bottomPointer)--;
 	return ( (*bottomPointer) - (*topPointer) + 1 );
 }
 
-unsigned int FMI_PositionInText( unsigned int bwtpos , int argCircular){
+unsigned int FMI_PositionInText( unsigned int bwtpos ){
 	unsigned int charid, addpos;
 	addpos = 0;
 	while( bwtpos & SAMPLEINTERVALMASK ){ // move backwards until we land on a position with a sample
@@ -417,13 +421,9 @@ unsigned int FMI_PositionInText( unsigned int bwtpos , int argCircular){
 	#ifdef DEBUG_INDEX
 	numBackSteps = addpos;
 	#endif
-	//edited
-	if(argCircular == 0) 
-		return ( (Index[( bwtpos >> SAMPLEINTERVALSHIFT )].textPositionSample) + addpos );
-
-	unsigned int textPos = (Index[( bwtpos >> SAMPLEINTERVALSHIFT )].textPositionSample) + addpos;
-	if ( textPos >= bwtSize ) textPos = textPos - bwtSize;
-	return ( textPos);
+	addpos += (Index[( bwtpos >> SAMPLEINTERVALSHIFT )].textPositionSample);
+	if( isCircular && addpos >= bwtSize ) addpos -= bwtSize; // the backward steps went from the beginning of the circular text to its end
+	return addpos;
 }
 
 // returns the new position in the BWT array after left jumping by the char at the given BWT position
@@ -598,6 +598,7 @@ unsigned int GetTextCharIdFromPlainText(unsigned int pos){
 // Creates a lookup table with entries corresponding to blocks of size floor(log2(smallest_sequence)) and containing the sequence id at the first pos of each block
 unsigned int InitializeMultiStringArrays(char **texts, unsigned int *textSizes, unsigned int numTexts){
 	unsigned int id, pos, blockSize, blockNum, globalStringSize;
+	if (numTexts == 0) return 0;
 	multiStringTexts = texts;
 	multiStringLastChar = (char *)malloc(numTexts*sizeof(char)); // terminator chars for each string
 	multiStringFirstPos = (unsigned int *)malloc((numTexts+1)*sizeof(unsigned int)); // start pos in global string, plus one fake position after last one
@@ -643,7 +644,7 @@ unsigned int GetTextCharIdFromMultipleStrings(unsigned int pos){
 }
 
 
-void PrintBWT(unsigned int *letterStartPos, int argCircular){
+void PrintBWT(unsigned int *letterStartPos){
 	unsigned int i, n, p;
 	printf("%u {", bwtSize);
 	for (n = 1; n < ALPHABETSIZE; n++){
@@ -659,7 +660,7 @@ void PrintBWT(unsigned int *letterStartPos, int argCircular){
 #endif
 	printf(" BWT\n");
 	for (i = 0; i < bwtSize; i++){ // position in BWT
-		p = FMI_PositionInText(i, argCircular);
+		p = FMI_PositionInText(i);
 		printf("[%02u]%c(%2u) {", i, (i & SAMPLEINTERVALMASK) ? ' ' : '*', p);
 		for (n = 1; n < ALPHABETSIZE; n++){
 			printf("%02u%c", FMI_LetterJump(n, i), (n == (ALPHABETSIZE - 1)) ? '}' : ',');
@@ -1316,284 +1317,31 @@ void InducedSort( unsigned int *bucketSize , int *bucketStartPos , char verbose 
 	}
 }
 
-
-//edited from
-// Structure to store the ranks of suffixes
-struct suffix
-{
-    long index;
-    unsigned char *suffix;
-};
-
-struct SuffixBuckets
-{
-    unsigned start;
-    unsigned pointer_S;
-    unsigned pointer_L;
-    unsigned size;
-};
-
-int compareSuffixes(const void *a, const void *b) {
-    return strcmp((const char*)((struct suffix *)a)->suffix, (const char*)((struct suffix *)b)->suffix);
+#if defined(BUILD_LCP) && !defined(UNBOUNDED_LCP)
+// Converts the LCP array of the sorted suffixes of the text into the LCP array of its sorted rotations
+// NOTE: only the values that are not truncated need to be fixed here, because the larger ones are always calculated again later
+static void FixCircularLCPs( unsigned int firstTextPosRow ){
+	unsigned int row, prevPos, pos, suffixSize, lcp;
+	memmove(LCPArray,(LCPArray+1),bwtSize*sizeof(unsigned char)); // remove the row of the terminator char
+	LCPArray[0] = UCHAR_MAX; // (-1)
+	row = firstTextPosRow;
+	for( suffixSize = 1 ; suffixSize < UCHAR_MAX && suffixSize < bwtSize ; suffixSize++ ){ // go backwards from the last position of the text
+		row = FMI_LeftJump(row);
+		if( (row+1) == bwtSize || LCPArray[(row+1)] != suffixSize ) continue;
+		prevPos = 0; // this whole suffix is a prefix of the next one, so continue the comparison at the beginning of the text
+		pos = ( FMI_PositionInText(row+1) + suffixSize );
+		lcp = suffixSize;
+		while( lcp < bwtSize ){
+			if( pos >= bwtSize ) pos -= bwtSize;
+			if( GetTextCharId(prevPos) != GetTextCharId(pos) ) break;
+			prevPos++;
+			pos++;
+			lcp++;
+		}
+		LCPArray[(row+1)] = (lcp<UCHAR_MAX)?((unsigned char)lcp):(UCHAR_MAX);
+	}
 }
-
-int compareCircularSuffix(const void *a, const void *b) {
-    return strcmp((const char*)a, (const char*)b);
-}
-
-int letterToSAbucketPos(int letter, int st)
-{   
-    if(st == 1) return letter;
-
-    if (letter == 36)
-        return 0;
-    if (letter == 97 || letter == 65)
-        return 1;
-    if (letter == 99 || letter == 67)
-        return 2;
-    if (letter == 103 || letter == 71)
-        return 3;
-    if (letter == 116 || letter == 84)
-        return 4;
-
-    return letter;
-}
-
-void printSA(struct suffix *suffixArray, long length)
-{
-    printf("\nSA: ");
-    printf(" {");
-    for (int x = 0; x < length; x++)
-    {
-        printf("%02li ", suffixArray[x].index);
-    }
-    printf("}");
-}
-
-struct SuffixBuckets * initSuffixBucket(struct SuffixBuckets *buckets, long alphabetSize)
-{
-    for (long i = 0; i < alphabetSize; i++)
-    {
-        if (i > 0)
-            buckets[i].start = buckets[i - 1].pointer_L + 1;
-        else
-            buckets[i].start = 0;
-        buckets[i].pointer_S = buckets[i].start;
-        buckets[i].pointer_L = buckets[i].pointer_S + buckets[i].size - 1;
-    }
-
-    return buckets;
-}
-
-int isLMS(unsigned i, int *t)
-{
-    return (t[i - 1] > t[i]) ? 1 : 0;
-}
-
-struct SuffixBuckets putS(struct suffix *suffixArray, struct SuffixBuckets bucket, unsigned char **suffixPtr, long index)
-{
-    suffixArray[bucket.pointer_L].index = index;
-    suffixArray[bucket.pointer_L].suffix = *suffixPtr;
-    bucket.pointer_L--;
-    return bucket;
-}
-
-struct SuffixBuckets putL(struct suffix *suffixArray, struct SuffixBuckets bucket, unsigned char **suffixPtr, long index)
-{
-    suffixArray[bucket.pointer_S].index = index;
-    suffixArray[bucket.pointer_S].suffix = *suffixPtr;
-    bucket.pointer_S++;
-    return bucket;
-}
-
-unsigned char* getPrefix(const unsigned char *byteArray, size_t i, size_t length){
-    // Calculate the new size of the array after removing the last 10 elements
-   
-
-    // Create a new byte array with the updated size
-    unsigned char* newByteArray = malloc((length-1) * sizeof(unsigned char));
-    size_t ite = 0;
-    for (size_t y = i; y < length-1; y++) {
-        
-        newByteArray[ite] = byteArray[y];
-        ite++;
-    }
-
-    for (size_t z = 0; z < i; z++) {
-        
-        newByteArray[ite] = byteArray[z];
-        ite++;
-    }
-
-    return newByteArray;
-}
-
-void classify_L_S(const unsigned char *byteArray, int *t, size_t length, struct SuffixBuckets *buckets, long alphabetSize, int st)
-{
-    buckets[0].size = 1;
-    for (int i = length - 2; i >= 0; i--)
-    {
-        
-        buckets[letterToSAbucketPos(byteArray[i], st)].size++;
-        buckets = initSuffixBucket(buckets, alphabetSize);
-        if (byteArray[i] < byteArray[i + 1])
-            t[i] = 0; // S
-        else if (byteArray[i] > byteArray[i + 1])
-            t[i] = 1; // T
-        else
-            t[i] = t[i + 1];
-    }
-}
-
-struct suffix * orderL(const unsigned char *byteArray, struct suffix *suffixArray, size_t length , size_t index ){
-     for (size_t i = 1; i < length; i++){
-         if(suffixArray[i].index != -1 && suffixArray[i].index > index){
-             size_t i_temp = i;
-             while(i_temp < length -1 && suffixArray[i_temp+1].index != -1 && (compareCircularSuffix(getPrefix(byteArray, suffixArray[i_temp].index, length), getPrefix(byteArray, suffixArray[i_temp+1].index, length))) > 0){
-                struct suffix temp_suffix = suffixArray[i_temp];
-                suffixArray[i_temp]  = suffixArray[i_temp + 1];
-                suffixArray[i_temp + 1] = temp_suffix;
-                i_temp++;
-                if(suffixArray[i_temp].index > index) i--;
-             }
-            
-         }
-     }  
-    return suffixArray;
- }
-
-struct suffix * induce_L_S(struct suffix *suffixArray, const unsigned char *byteArray, int *t, size_t length, struct SuffixBuckets *buckets, int st, int mode)
-{
-    for (size_t i = 0; i < length; i++)
-    {
-        const long pos = suffixArray[i].index - 1;
-        if (pos >= 0 && t[pos] == 1)
-        {
-            unsigned char *suffixPtr = (unsigned char *)(byteArray + pos);
-            buckets[letterToSAbucketPos(byteArray[pos], st)] = putL(suffixArray, buckets[letterToSAbucketPos(byteArray[pos], st)], &suffixPtr, pos);
-        }
-    }
-
-    if(mode == 1){
-        //ordenar todos os [L's] antecedentes ao primeiro [S] a contar do  fim
-        size_t index = length-2;
-        while(t[index] == 1)index--;
-        orderL(byteArray, suffixArray, length , index );
-    }
-
-    for (size_t i = length - 1; i > 0; i--)
-    {
-        const long pos = suffixArray[i].index - 1;
-        if (pos >= 0 && t[pos] == 0)
-        {
-            unsigned char *suffixPtr = (unsigned char *)(byteArray + pos);
-            buckets[letterToSAbucketPos(byteArray[pos], st)] = putS(suffixArray, buckets[letterToSAbucketPos(byteArray[pos], st)], &suffixPtr, pos);
-        }
-    }
-
-    return suffixArray;
-}
-
-
-
-struct suffix * first_induce(const unsigned char *byteArray, int *t, size_t length, struct suffix *suffixArray, struct SuffixBuckets *buckets, long alphabetSize, int st, int mode)
-{
-    buckets = initSuffixBucket(buckets, alphabetSize);
-    struct suffix *lms = (struct suffix *)malloc(sizeof(struct suffix) * 1);
-    int p=0;
-    for (size_t i = length - 1; i > 0; i--)
-        if (isLMS(i, t))
-        {   
-            p++;
-            lms = (struct suffix *)realloc(lms, sizeof(struct suffix) * p);
-            lms[p-1].index = i;
-            lms[p-1].suffix = getPrefix(byteArray, i, length);
-        }
-
-    qsort(lms, p, sizeof(struct suffix), compareSuffixes);
-
-    for(int i = p-1; i >=0; i--){
-        buckets[letterToSAbucketPos(byteArray[lms[i].index], st)] = putS(suffixArray, buckets[letterToSAbucketPos(byteArray[lms[i].index], st)], &(lms[i].suffix), lms[i].index);
-    }
-
-    buckets = initSuffixBucket(buckets, alphabetSize);
-    suffixArray = induce_L_S(suffixArray, byteArray, t, length, buckets, st, mode);
-    return suffixArray;
-}
-
-struct suffix writeBWTToFile(const unsigned char *byteArray, struct suffix *suffixArray, size_t length, const char *file_name, int mode) {
-    char out_filename[100];
-    snprintf(out_filename, sizeof(out_filename), "%s.bwt", file_name);
-	struct suffix bwt; 
-	
-	bwt.suffix = malloc((length-1)*sizeof(unsigned char));
-
-    FILE* file = fopen(out_filename, "w");
-    if (file == NULL) {
-        fprintf(stderr, "Failed to open the file: %s\n", out_filename);
-        exit(1);
-    }
-
-    int letra = -1;
-    if(mode == 1)
-        for (size_t i = 1; i < length; i++) {
-                if (suffixArray[i].index > 0){
-					letra = byteArray[suffixArray[i].index - 1];
-					if( i == 1)
-					bwt.index = suffixArray[i].index;
-				}
-                else{
-					letra = byteArray[length - 2];
-					if( i == 1)
-						bwt.index = 0;
-				}    
-				bwt.suffix[i-1] = letra;
-                fprintf(file, "%c", letra);
-        }
-    else
-		for (size_t i = 0; i < length; i++) {
-				if (suffixArray[i].index > 0){
-					letra = byteArray[suffixArray[i].index - 1];
-					if( i == 1)
-					bwt.index = suffixArray[i].index - 1;
-				}	
-				else{
-					letra = byteArray[length - 1];
-					if( i == 1)
-						bwt.index = length - 1;
-				}	
-				bwt.suffix[i] = letra;
-				fprintf(file, "%c", letra);
-    } 
-
-    fclose(file);
-	return bwt;
-}
-
-
-struct suffix constructSuffixArray(unsigned char *byteArray, size_t length, long alphabetSize, int st, const char *file_name, int mode)
-{   
-    int *t = (int *)malloc(length * sizeof(int));
-    struct suffix *suffixes = (struct suffix *)malloc(sizeof(struct suffix) * length);
-    for (size_t i = 0; i < length; i++)
-    {
-        suffixes[i].index = -1;
-    }
-
-    struct SuffixBuckets *buckets = (struct SuffixBuckets *)malloc(sizeof(struct SuffixBuckets) * alphabetSize);
-    classify_L_S(byteArray, t, length, buckets, alphabetSize, st);
-    first_induce(byteArray, t, length, suffixes, buckets, alphabetSize, st, mode);
-    return writeBWTToFile(byteArray, suffixes, length, file_name, mode);
-    
-	
-}
-
-//edited
-struct returnBuildBwt
-{
-    unsigned int first_sa_position;
-    char *texto;
-};
+#endif
 
 // TODO: implement BWT as wavelet tree:
 //  - select (k) or (n-k) as first[2]={n,k} ; second[2])={k,0} ; result=(first[bit@level]-second[bit@level])
@@ -1601,9 +1349,21 @@ struct returnBuildBwt
 //  - sort chars by number of occurrences (or just "$,N" the same, last 2 chars the most frequent ones)
 //  - variable length bits per char; process chars bottom up; depth-first while num chars in level is > 2; set chars bit to 0/1 at level
 //  - level_size=bwt_size; k=(alphabet_size-1); n=sorted_counts[k]; while(n<(level_size/2)) n+=sorted_counts[--k]; ...
-struct returnBuildBwt FMI_BuildIndex(char **inputTexts, unsigned int *inputTextSizes, unsigned int inputNumTexts, unsigned char **lcpArrayPointer, char verbose, char * returning_text, int argCircular){
+/*
+ * Circular index (CSA-MEM):
+ * The rows of a circular BWT are the sorted rotations of the text, with no terminator char. If the text is the (strictly) smallest
+ * of all its rotations, then sorting its suffixes gives exactly the same order as sorting its rotations: when a suffix is a prefix
+ * of another one, the rotation that starts at the shorter one continues with the beginning of the text, which by definition is never
+ * larger than whatever follows the longer one. So the regular linear-time suffix sorting below can be used as it is, and afterwards:
+ *  - the 1st row (the one of the terminator) is removed;
+ *  - the terminator char in the BWT (row of the rotation starting at position 0) is replaced by the last char of the text;
+ *  - the LCPs of the suffixes that ended at the end of the text are extended through its beginning.
+ * NOTE: because of this, if "circular" is set, the input must be a single text that is smaller than all its other rotations, considering
+ *       the order of the letters in the index (N<A<C<G<T), and that is not a repetition of a smaller string (see LeastRotation())
+ */
+void FMI_BuildIndex(char **inputTexts, unsigned int *inputTextSizes, unsigned int inputNumTexts, unsigned char **lcpArrayPointer, char verbose, char circular){
 	unsigned int letterId, i, n;
-	unsigned int textPos, samplePos;
+	unsigned int textPos, samplePos, firstTextPosRow, numRows;
 	unsigned int *letterCounts, *letterStartPos;
 	int *letterLMSStartPos;
 	IndexBlock *block;
@@ -1671,32 +1431,11 @@ struct returnBuildBwt FMI_BuildIndex(char **inputTexts, unsigned int *inputTextS
 		bwtSize = InitializeMultiStringArrays(inputTexts, inputTextSizes, inputNumTexts);
 		GetTextCharId = GetTextCharIdFromMultipleStrings;
 	}
-
-	//edited
-    if(argCircular == 1){
-        //make the sequence end on a L(arger) character than the first
-        size_t n  = 0;
-        for(n = bwtSize-2; n > 0; n--)
-            if(text[n] < text[n-1])
-                break;
-            
-        text = getPrefix(text, n, bwtSize);
-        //text[bwtSize-1] = '$';
-		printf("\n N = %zu\n", n);
-
-		printf("\n text = %s\n", text);
-		//circular sequence after preprocessing to better induce the SA
-		FILE *file;
-		file = fopen("_circular.fasta", "w");
-		if (file == NULL) {
-			perror("Error opening the file");
-			struct returnBuildBwt re = {1,text};
-			return re;
-		}
-		fprintf(file, "%s", text);
-		fclose(file);
-    }
-
+	isCircular = 0; // it is only set at the end because the suffixes are first sorted with the terminator char
+	if( circular && inputNumTexts!=1 ){
+		printf("\n> ERROR: Circular indexes of multiple texts are not supported\n");
+		exit(-1);
+	}
 	InitializeIndexArrays(); // initialize letter ids array
 	letterCounts = (unsigned int *)malloc(ALPHABETSIZE*sizeof(unsigned int));
 	letterLMSStartPos = (int *)malloc(ALPHABETSIZE*sizeof(int));
@@ -1743,11 +1482,16 @@ struct returnBuildBwt FMI_BuildIndex(char **inputTexts, unsigned int *inputTextS
 	(*lcpArrayPointer) = LCPArray; // output LCP array as pointer in argument
 	#endif
 	#endif
-	if(argCircular == 0)
-		InducedSort(letterCounts,letterLMSStartPos,verbose);
+	InducedSort(letterCounts,letterLMSStartPos,verbose);
 	free(LMSArray);
 	free(letterLMSStartPos);
 
+	firstTextPosRow=0; // row of the 1st position of the text (only needed for circular texts)
+	if(circular){ // from here on, there is one row for each rotation and no terminator char
+		isCircular=1;
+		bwtSize--;
+		letterCounts[0]=0;
+	}
 	#ifndef FILL_INDEX // allocate index memory now if we did not fill it while building the BWT
 	numSamples = ( ( ( bwtSize - 1 ) >> SAMPLEINTERVALSHIFT ) + 1 ); // blocks of 32 chars (if bwtSize was a multiple of 32 it needed +1 additional unused sample, because last used pos is (bwtSize-1))
 	Index=(IndexBlock *)calloc(numSamples,sizeof(IndexBlock));
@@ -1756,17 +1500,12 @@ struct returnBuildBwt FMI_BuildIndex(char **inputTexts, unsigned int *inputTextS
 		exit(0);
 	}
 	#endif
-
 	if(verbose){
 		printf("> Collecting LF samples ");
-		fflush(stdout);	
+		fflush(stdout);
 	}
 	letterStartPos = (unsigned int *)malloc(ALPHABETSIZE*sizeof(unsigned int));
 	letterStartPos[0]=0; // the terminator char is at the top (0-th) position of the BWT (but on the right)
-	//edited
-	if(argCircular == 1)
-		letterCounts[0]=0;
-	
 	for(i=1;i<ALPHABETSIZE;i++) letterStartPos[i]=(letterStartPos[(i-1)]+letterCounts[(i-1)]); // where previous letter starts plus number of previous letter occurrences
 	for(i=1;i<ALPHABETSIZE;i++) letterCounts[i]=(letterStartPos[i]-1); // initialize all letter jumps with the position before the start of the letter
 	progressStep=(bwtSize/10);
@@ -1774,17 +1513,6 @@ struct returnBuildBwt FMI_BuildIndex(char **inputTexts, unsigned int *inputTextS
 	letterId=0; // just to fix compiler uninitialized warning
 	textPos=0;
 	samplePos = 0; // start in top position of the BWT and go down
-
-	//edited
-	struct suffix bwt;
-	if(argCircular == 1){
-		bwt = constructSuffixArray(text, (size_t)bwtSize, 5, 0, "temp-bwt", 1);
-		printf("suffix: %s\n", bwt.suffix);
-		printf("bwt.index: %d\n", bwt.index);
-		bwtSize--;
-	}
-
-
 	for( n = 0 ; n < bwtSize ; n++ ){
 		if(verbose){
 			progressCounter++;
@@ -1797,13 +1525,13 @@ struct returnBuildBwt FMI_BuildIndex(char **inputTexts, unsigned int *inputTextS
 		#ifdef FILL_INDEX
 		letterId = GetCharIdAtBWTPos(n);
 		#else
-		if(argCircular == 0){
-			letterId = GetPackedNumber(packedBwt,n);
-		}else{
-			letterId = letterIds[bwt.suffix[n]];
-		}
-		//edited
-		//letterId = GetPackedNumber(packedBwt,n);
+		if(circular){
+			letterId = GetPackedNumber(packedBwt,(n+1)); // skip the 1st row, which is the one of the terminator char
+			if( letterId == 0 ){ // the char to the left of the 1st char of the text is the last char of the text
+				firstTextPosRow = n;
+				letterId = GetTextCharId(bwtSize-1);
+			}
+		} else letterId = GetPackedNumber(packedBwt,n);
 		#endif
 		if( ( n & SAMPLEINTERVALMASK ) == 0 ){ // if we are over a sample, store here the current letter counts
 			block = &(Index[samplePos]);
@@ -1832,14 +1560,16 @@ struct returnBuildBwt FMI_BuildIndex(char **inputTexts, unsigned int *inputTextS
 		printf("> Collecting SA samples ");
 		fflush(stdout);
 	}
-	//edited pos in the SA (first element in bwt)
-	if(argCircular == 1)
-		textPos=bwt.index; // start with the position of the terminator char in the text
-	else textPos=(bwtSize-1);	
-	n=0; // start at the first/topmost BWT position
+	if(circular){
+		textPos=0; // start with the position of the beginning of the text
+		n=firstTextPosRow;
+	} else {
+		textPos=(bwtSize-1); // start with the position of the terminator char in the text
+		n=0; // start at the first/topmost BWT position
+	}
 	progressStep=(bwtSize/10);
 	progressCounter=0;
-	while(1){
+	for( numRows = bwtSize ; numRows != 0 ; numRows-- ){ // each row is visited exactly once
 		if(verbose){
 			progressCounter++;
 			if(progressCounter==progressStep){ // print progress dots
@@ -1852,29 +1582,19 @@ struct returnBuildBwt FMI_BuildIndex(char **inputTexts, unsigned int *inputTextS
 			samplePos = ( n >> SAMPLEINTERVALSHIFT );
 			(Index[samplePos].textPositionSample) = textPos;
 		}
-		if(argCircular == 0) if(textPos==0) break;
 		i = GetCharIdAtBWTPos(n); // get char at this BWT position (in the left)
-		//printf("\ndebug1 i: %d n: %d textPos: %d\n", i, n , textPos);
+		if(i==0) break; // terminator char: we got to the beginning of the text
 		n = FMI_LetterJump(i,n); // follow the letter backwards to go to next position in the BWT
-		
-		//printf("debug2");
-		if(argCircular == 1){
-			if(textPos == 0)
-				textPos = bwtSize-1;
-			else 
-				textPos--;
-				
-			if(n == 0) break;
-		}else{
-			textPos--;
-		}
-
+		if(textPos==0) textPos=bwtSize; // (circular texts only) the position to the left of the 1st one is the last one
+		textPos--;
 	}
-	printf("debug3\n");
 	if(verbose){
 		printf(" OK\n");
 		fflush(stdout);
 	}
+	#endif
+	#if defined(BUILD_LCP) && !defined(UNBOUNDED_LCP)
+	if(circular) FixCircularLCPs(firstTextPosRow);
 	#endif
 	if(verbose){
 		printf(":: FM-Index size = %u MB\n",( (unsigned int)((numSamples)*sizeof(IndexBlock))/1000000));
@@ -2044,12 +1764,4 @@ struct returnBuildBwt FMI_BuildIndex(char **inputTexts, unsigned int *inputTextS
 	#endif
 	free(letterCounts);
 	free(letterStartPos);
-	if(argCircular == 1){
-		struct returnBuildBwt re = {bwt.index, text};
-		return re;
-	} else{
-		struct returnBuildBwt re = {1,text};
-		return re;
-	} 
-	
 }

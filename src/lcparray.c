@@ -19,7 +19,7 @@
 #include "bwtindex.h"
 
 //#define DEBUGLCP 1
-#define BUILDLCP 1 // if we want to build the LCP array here or use the lcparray passed as argument
+//#define BUILDLCP 1 // if we want to build the LCP array here or use the lcparray passed as argument
 
 #ifdef DEBUGLCP
 #include <sys/timeb.h>
@@ -94,13 +94,13 @@ long long int testMaxFollowedPos = 0;
 #endif
 
 static unsigned long long int *offsetMasks64bits;
-#if !( defined(__GNUC__) && defined(__SSE4_2__) )
+#if !( defined(__GNUC__) && defined(__POPCNT__) )
 static int *perByteCounts;
 #endif
 
 void FreeSampledSuffixArray(){
 	free(offsetMasks64bits);
-	#if !( defined(__GNUC__) && defined(__SSE4_2__) )
+	#if !( defined(__GNUC__) && defined(__POPCNT__) )
 	free(perByteCounts);
 	#endif
 	free(bwtMarkedPositions);
@@ -139,7 +139,7 @@ unsigned int GetLcpPosFromBwtPos(unsigned int pos){
 	bitsArray = ( ( bitsArray * 0x0101010101010101 ) >> 56 );
 	return ( pos + (int)bitsArray );
 	*/
-	#if defined(__GNUC__) && defined(__SSE4_2__)
+	#if defined(__GNUC__) && defined(__POPCNT__)
 		return ( pos + __builtin_popcountll( bitsArray ) );
 	#else
 		pos += perByteCounts[ ( bitsArray & 0x00000000000000FF ) >> 0 ];
@@ -407,7 +407,7 @@ int GetEnclosingLCPInterval(unsigned int *topptr, unsigned int *bottomptr){
 		}
 		*/
 		while( IsTopCorner(lcpPos) ) lcpPos++; // find the first bottom corner bellow
-		if( (lcpPos == numLCPSamples) || (GetLcpValueFromLcpPos(lcpPos+1) < destDepth) ) destBottomPtr = GetBwtPosFromLcpPos(lcpPos); // check if the first found bottom corner is already the one we want
+		if( (lcpPos == (numLCPSamples-1)) || (GetLcpValueFromLcpPos(lcpPos+1) < destDepth) ) destBottomPtr = GetBwtPosFromLcpPos(lcpPos); // check if the first found bottom corner is already the one we want
 		else {
 			destBottomPtr = GetPrefixLinkFromLcpPos(lcpPos); // keep following prefix links until we find a bottom corner that has a position ahead with an LCP value lower than our destination LCP
 			lcpPos = GetLcpPosFromBwtPos(destBottomPtr);
@@ -468,7 +468,7 @@ int GetEnclosingLCPIntervalFromLCPPos(unsigned int lcpPos, unsigned int *topptr,
 		destTopPtr = GetPrefixLinkFromLcpPos(lcpPos); // the top corner of the interval is found by following the prefix link
 		lcpPos++; // we are at the top pointer, so, go to the right/down
 		while (IsTopCorner(lcpPos)) lcpPos++; // find the first bottom corner bellow
-		if ((lcpPos == numLCPSamples) || (GetLcpValueFromLcpPos(lcpPos + 1) < destDepth)) destBottomPtr = GetBwtPosFromLcpPos(lcpPos); // check if the first found bottom corner is already the one we want
+		if ((lcpPos == (numLCPSamples - 1)) || (GetLcpValueFromLcpPos(lcpPos + 1) < destDepth)) destBottomPtr = GetBwtPosFromLcpPos(lcpPos); // check if the first found bottom corner is already the one we want
 		else {
 			destBottomPtr = GetPrefixLinkFromLcpPos(lcpPos); // keep following prefix links until we find a bottom corner that has a position ahead with an LCP value lower than our destination LCP
 			lcpPos = GetLcpPosFromBwtPos(destBottomPtr);
@@ -542,10 +542,11 @@ int CompareUnsignedIntPair(const void *a, const void * b){
 //  - check (parentDistance==0) to distinguish between new corner or next entry of same corner
 //  - lcp-value(s), interval size(s), distance(s) to parent interval's pos in BWT (if deep corner, parentDistance=0)
 //  - benchmark avg+max results for these 3 fields on large datasets
-int BuildSampledLCPArray(char *text, unsigned int textsize, unsigned char *lcparray, int minlcp, int verbose, unsigned int first_sa_position, int argCircular){
-	unsigned int textpos, prevtextpos, original_textpos;
+// NOTE: if circular is set, there is one LCP for each rotation of the text (and no terminator char)
+int BuildSampledLCPArray(char *text, unsigned int textsize, unsigned char *lcparray, int minlcp, int verbose, int circular){
+	unsigned int textpos, prevtextpos;
 	char *topstring, *bottomstring;
-	#if !( defined(__GNUC__) && defined(__SSE4_2__) )
+	#if !( defined(__GNUC__) && defined(__POPCNT__) )
 	unsigned char byte;
 	#endif
 	unsigned int bwtpos, lcppos, i;
@@ -583,7 +584,7 @@ int BuildSampledLCPArray(char *text, unsigned int textsize, unsigned char *lcpar
 		mask <<= 1;
 		mask |= 1ULL;
 	}
-	#if !( defined(__GNUC__) && defined(__SSE4_2__) )
+	#if !( defined(__GNUC__) && defined(__POPCNT__) )
 	perByteCounts = (int *)malloc(256*sizeof(int));
 	for(i=0;i<256;i++){
 		k = 0;
@@ -595,10 +596,7 @@ int BuildSampledLCPArray(char *text, unsigned int textsize, unsigned char *lcpar
 		perByteCounts[i] = k;
 	}
 	#endif
-	//edited
-	if(argCircular == 1)
-		bwtLength = (textsize);
-	else bwtLength = (textsize+1);
+	bwtLength = (circular)?(textsize):(textsize+1);
 	k = (((bwtLength-1)>>BWTBLOCKSHIFT)+1); // last valid pos, quotient, add one
 	bwtMarkedPositions = (SampledPosMarks *)malloc(k*sizeof(SampledPosMarks));
 	sampledLCPArray = (LCPSamplesBlock *)malloc(1*sizeof(LCPSamplesBlock));
@@ -625,11 +623,7 @@ int BuildSampledLCPArray(char *text, unsigned int textsize, unsigned char *lcpar
 	maxNumLCPSamples=0;
 	maxNumOversizedValues=0;
 	prevlcp=(-1); // at the 0-th position there's no position before
-	//edited
-	if(argCircular == 1)
-		prevtextpos=first_sa_position; // the 0-th BWT position corresponds to the terminator symbol at the last text position
-	else
-		prevtextpos=textsize;	
+	prevtextpos=textsize; // the 0-th BWT position corresponds to the terminator symbol at the last text position
 	textpos=0;
 	for(bwtpos=1;bwtpos<=bwtLength;bwtpos++){ // all BWT positions and one fake next-to-last position to fill last position
 		if(verbose){
@@ -641,56 +635,41 @@ int BuildSampledLCPArray(char *text, unsigned int textsize, unsigned char *lcpar
 		}
 		if(bwtpos!=bwtLength){
 			#ifdef BUILDLCP
-			textpos=FMI_PositionInText(bwtpos, argCircular);
-			original_textpos = textpos;
+			textpos=FMI_PositionInText(bwtpos);
 			topstring=(char *)(text+prevtextpos);
 			bottomstring=(char *)(text+textpos);
 			lcp=0;
-			//edited
-			//if(textpos>prevtextpos) prevtextpos=textpos; // use this temporary variable to check when we reach the end of the text, because the '\0' terminator might not be present
-			//printf("\ntextsize=%d, text: %s\n",textsize, text);
-			if(argCircular == 1)
-				while(1){
-				//	printf("\ntextpos=%d, prevtextpos=%d, lcp=%d\n",textpos,prevtextpos, lcp);
-					if(textpos == textsize) {
-						textpos=0;
-						bottomstring=(char *)(text);
-					}
-					
-					if(prevtextpos == textsize) {
-						prevtextpos=0;
-						topstring=(char *)(text);
-					}
-					//((*topstring)==(*bottomstring)) && (prevtextpos!=textsize)
-					if((*topstring)!=(*bottomstring)) break;
-					topstring++;
-					bottomstring++;
-					lcp++;
-					prevtextpos++;
-					textpos++;
-				}
-			else{
-				if(textpos>prevtextpos) prevtextpos=textpos; // use this temporary variable to check when we reach the end of the text, because the '\0' terminator might not be present
-				while(((*topstring)==(*bottomstring)) && (prevtextpos!=textsize)){
-					topstring++;
-					bottomstring++;
-					lcp++;
-					prevtextpos++;
-				}
+			if(textpos>prevtextpos) prevtextpos=textpos; // use this temporary variable to check when we reach the end of the text, because the '\0' terminator might not be present
+			while(((*topstring)==(*bottomstring)) && (prevtextpos!=textsize)){
+				topstring++;
+				bottomstring++;
+				lcp++;
+				prevtextpos++;
 			}
 			#else
 			lcp = (int)lcparray[bwtpos];
 			if( lcp == (int)UCHAR_MAX ){ // if it is a large (>255) lcp, calculate its value
-				prevtextpos=FMI_PositionInText((bwtpos-1), argCircular);
-				textpos=FMI_PositionInText(bwtpos, argCircular);
+				prevtextpos=FMI_PositionInText((bwtpos-1));
+				textpos=FMI_PositionInText(bwtpos);
+				if(circular){ // the comparison continues from the end of the text to its beginning
+					prevtextpos=(unsigned int)(((unsigned long long int)prevtextpos+UCHAR_MAX)%textsize);
+					textpos=(unsigned int)(((unsigned long long int)textpos+UCHAR_MAX)%textsize);
+					while((lcp<(int)textsize) && (text[prevtextpos]==text[textpos])){
+						lcp++;
+						if((++prevtextpos)==textsize) prevtextpos=0;
+						if((++textpos)==textsize) textpos=0;
+					}
+				} else {
 				topstring=(char *)( text + prevtextpos + (unsigned int)UCHAR_MAX ); // start checking matches 255 positions ahead
 				bottomstring=(char *)( text + textpos + (unsigned int)UCHAR_MAX );
 				if(textpos>prevtextpos) prevtextpos=textpos; // use to check when we reach the end of the text, because the '\0' terminator might not be present
-				while(((*topstring)==(*bottomstring)) && (prevtextpos!=textsize)){
+				prevtextpos+=(unsigned int)UCHAR_MAX;
+				while((prevtextpos<textsize) && ((*topstring)==(*bottomstring))){
 					topstring++;
 					bottomstring++;
 					lcp++;
 					prevtextpos++;
+				}
 				}
 			}
 			#endif
@@ -707,11 +686,11 @@ int BuildSampledLCPArray(char *text, unsigned int textsize, unsigned char *lcpar
 			(bwtBlock->marksCount)=(numLCPSamples-1); // the 0-th block is initialized with (-1) here
 			mask=1ULL; // in the bit array, this is the position of (bwtpos-1); it will only be incremented at the end of the loop
 		}
-		if(lcp!=prevlcp){ // set lcp (in the sampled LCP array) of previous position, (bwtpos-1)
+		if(lcp!=prevlcp || bwtLength==1){ // set lcp (in the sampled LCP array) of previous position, (bwtpos-1) ; if there is only one row (circular texts only), it still needs a sample
 			(bwtBlock->bits) |= mask; // mark position (bwtpos-1) as having a sample
 			if((numLCPSamples & BLOCKMASK)==0){ // create new lcp block if needed
 				if(numLCPSamples==maxNumLCPSamples){
-					maxNumLCPSamples += ( (textsize/10) & (~BLOCKMASK) ); // alloc 10% of the text size extra samples each time, and aligned to the block size
+					maxNumLCPSamples += ( ((textsize/10) & (~BLOCKMASK)) + BLOCKSIZE ); // alloc 10% of the text size extra samples each time, and aligned to the block size (and at least one block, for small texts)
 					sampledLCPArray = (LCPSamplesBlock *)realloc(sampledLCPArray,((maxNumLCPSamples >> BLOCKSHIFT)+1)*sizeof(LCPSamplesBlock));
 				}
 				lcpBlock=&(sampledLCPArray[(numLCPSamples >> BLOCKSHIFT)]); // lcpBlock++ would not work because the memory was re-allocated
@@ -732,15 +711,11 @@ int BuildSampledLCPArray(char *text, unsigned int textsize, unsigned char *lcpar
 		}
 		mask <<= 1;
 		prevlcp=lcp;
-		
-		if(argCircular == 1)
-			prevtextpos=original_textpos;
-		else
-			prevtextpos=textpos;
+		prevtextpos=textpos;
 	}
 	sampledLCPArray = (LCPSamplesBlock *)realloc(sampledLCPArray,((numLCPSamples >> BLOCKSHIFT)+1)*sizeof(LCPSamplesBlock));
 	extraLCPvalues=(int *)realloc(extraLCPvalues,numOversizedLCPs*sizeof(int)); // shrink the allocated arrays to fit the final number of samples
-	lastLCPSamplesBlock = &(sampledLCPArray[(numLCPSamples >> BLOCKSHIFT)]);
+	lastLCPSamplesBlock = &(sampledLCPArray[((numLCPSamples-1) >> BLOCKSHIFT)]); // block of the last sample (there are no counts to get from the block after it)
 	if(verbose){
 		printf(" OK\n");
 		printf(":: %.2lf%% samples (%u of %u)\n",((double)numLCPSamples/(double)bwtLength)*100.0,numLCPSamples,bwtLength);
@@ -991,7 +966,7 @@ int BuildSampledLCPArray(char *text, unsigned int textsize, unsigned char *lcpar
 		mask <<= 1;
 		bwtpos++;
 	}
-	if( numTopCorners!=0 || numBottomCorners!=1 ){
+	if( (numTopCorners!=0 || numBottomCorners!=1) && bwtLength!=1 ){
 		printf("\n> ERROR: Bad corners connection\n");
 	}
 	free(topCorners);
@@ -1138,6 +1113,6 @@ int BuildSampledLCPArray(char *text, unsigned int textsize, unsigned char *lcpar
 	return numLCPSamples;
 	/**/
 	// TODO: remove this!
-	minlcp = minlcp;
+	(void)minlcp;
 	/**/
 }

@@ -17,6 +17,8 @@
 #include <string.h>
 #include <stdint.h>
 #include <math.h>
+#include <sys/types.h>
+#include <sys/stat.h>
 
 void exitMessage(char *msg){
 	printf("> ERROR: %s\n",msg);
@@ -67,15 +69,23 @@ char* AppendToBasename(char *filename, char *extra){
 	int i, n;
 	n=(int)strlen(filename);
 	for(i=(n-1);i>0;i--){
-		if(filename[i]=='.') break;
+		if(filename[i]=='.' || filename[i]=='/' || filename[i]=='\\') break;
 	}
-	if(i==0) i=n;
+	if(i<=0 || filename[i]!='.') i=n; // the file has no extension (the dots in the names of the directories do not count)
 	n=(int)strlen(extra);
 	resultfilename=(char *)calloc((i+n+1),sizeof(char));
 	strncpy(resultfilename,filename,i);
 	resultfilename[i]='\0';
 	strcat(resultfilename,extra);
 	return resultfilename;
+}
+
+// Checks if both names correspond to the same existing file (even when using links or different paths)
+int IsSameFile(char *filename1, char *filename2){
+	struct stat info1, info2;
+	if(stat(filename1,&info1)!=0 || stat(filename2,&info2)!=0) return 0; // at least one of them does not exist yet
+	if(info1.st_ino==0 && info2.st_ino==0) return (strcmp(filename1,filename2)==0); // systems without file ids
+	return (info1.st_dev==info2.st_dev && info1.st_ino==info2.st_ino);
 }
 
 // Returns a new string with all special characters removed or converted

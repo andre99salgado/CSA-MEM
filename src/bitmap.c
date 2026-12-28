@@ -415,6 +415,7 @@ int saveBitmap(char *filename){
 	byteswritten+=(int)fwrite(bmp->information,sizeof(*(bmp->information)),1,file);
 	byteswritten+=(int)fwrite(bmp->palette->colors,sizeof(RGBColor),sizeofpalette,file);
 	byteswritten+=(int)fwrite(bmp->data->pixels,sizeof(uint8_t),sizeofdata,file);
+	(void)byteswritten; // not used yet
 	if(fclose(file)==EOF) return 0;
 	freeBitmap();
 	return 1;

@@ -14,9 +14,12 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <limits.h>
 #include "sequence.h"
 
+int numSequences = 0;
+Sequence **allSequences = NULL;
 static FILE **seqFiles;
 static unsigned char numFiles = 0;
 static char *charsTable = NULL;
@@ -76,8 +79,6 @@ void InitCharsTable(int allowNs){
 	charsTable['c']='C';
 	charsTable['g']='G';
 	charsTable['t']='T';
-	charsTable['>']=(char)EOF;
-	charsTable[(unsigned char)EOF]=(char)EOF;
 }
 
 // TODO: allow "mergeseqs" to be used in all files, not only the 1st one (add "mergedSeqs" vars to Sequence struct)
@@ -88,8 +89,8 @@ void InitCharsTable(int allowNs){
 // NOTE: if seqnamestring is not NULL, only the sequences whose name constains that string (case-sensitive) are loaded
 int LoadSequencesFromFile(char *inputfilename, int loadchars, int mergeseqs, int acgtonly, unsigned int minlength, char *seqnamestring){
 	FILE *file;
-	char c, *seqchars;
-	int k,numseqs,desclen,matchpos;
+	char *seqchars, *seqname;
+	int c,k,numseqs,numseqsinfile,desclen,maxdesclen;
 	unsigned int seqsize,seqlen,maxseqlen;
 	long int filestart,fileend,filesize;
 	fpos_t startpos;
@@ -109,44 +110,56 @@ int LoadSequencesFromFile(char *inputfilename, int loadchars, int mergeseqs, int
 	}
 	filesize=0;
 	filestart=ftell(file);
-	fseek(file,0L,SEEK_END);
+	if(filestart<0 || fseek(file,0L,SEEK_END)!=0){ // the files are read more than once
+		printf("\n> WARNING: Only regular files are supported, not streams\n");
+		fclose(file);
+		return 0;
+	}
 	fileend=ftell(file);
 	filesize=(fileend-filestart);
 	rewind(file);
 	printf("(%ld bytes)\n",filesize);
 	c=fgetc(file);
-	//while(c!=EOF && c!='>') c=fgetc(file);
+	while(c=='\n' || c=='\r' || c==' ' || c=='\t') c=fgetc(file); // skip blank lines at the beginning
 	if(c!='>'){
-		printf("> WARNING: Invalid FASTA file\n");
+		if(c==0x1F && fgetc(file)==0x8B) printf("> WARNING: Compressed files are not supported, please decompress it first\n");
+		else printf("> WARNING: Invalid FASTA file\n");
+		fclose(file);
 		return 0;
 	}
 	InitCharsTable(!acgtonly);
-	numseqs=0; // number of sequences inside this file only
+	numseqs=0; // number of (loaded) sequences inside this file only
+	numseqsinfile=0; // the same but including the ones that are not loaded
 	seqlen=0;
 	maxseqlen=0;
 	seqchars=NULL;
 	while(1){ // loop for all sequences inside file
 		while(c!=EOF && c!='>') c=fgetc(file);
 		if(c==EOF) break;
-		fgetpos(file,&startpos); // save file position
 		printf("# %02d [",(numSequences+1));
-		matchpos=0;
+		numseqsinfile++;
+		seqname=NULL;
 		desclen=0;
+		maxdesclen=0;
 		while((c=fgetc(file))!=EOF && c!='\n' && c!='\r'){
 			if(desclen<50) putchar(c);
-			if((seqnamestring!=NULL) && (seqnamestring[matchpos]!='\0')){ // check if sequence name contains string
-				if(seqnamestring[matchpos]==c) matchpos++;
-				else matchpos=0;
+			if(desclen==maxdesclen){
+				maxdesclen+=256;
+				seqname=(char *)realloc(seqname,(maxdesclen+1)*sizeof(char));
 			}
-			desclen++;
+			seqname[desclen++]=(char)c;
 		}
+		if(seqname==NULL) seqname=(char *)malloc(1*sizeof(char));
+		seqname[desclen]='\0';
 		for(k=desclen;k<50;k++) putchar(' ');
 		printf("] ");
 		fflush(stdout);
-		if((seqnamestring!=NULL) && (seqnamestring[matchpos]!='\0')){
+		if(seqnamestring!=NULL && strstr(seqname,seqnamestring)==NULL){ // check if sequence name contains string
 			printf("NAME DOES NOT MATCH\n");
+			free(seqname);
 			continue;
 		}
+		fgetpos(file,&startpos); // save file position
 		seqsize=0; // size of the current single sequence only
 		if(!mergeseqs || numseqs==0){ // if merging sequences, do not reset these variables everytime, only the 1st time
 			seqlen=0; // stores the size of the concatenated global sequence
@@ -164,7 +177,7 @@ int LoadSequencesFromFile(char *inputfilename, int loadchars, int mergeseqs, int
 							seqchars[seqlen++]='N'; // replace existing '\0' with an 'N'
 						}
 					}
-					seqchars[seqlen++]=c;
+					seqchars[seqlen++]=(char)c;
 					seqsize++;
 					if(seqlen==UINT_MAX) break;
 				}
@@ -193,11 +206,20 @@ int LoadSequencesFromFile(char *inputfilename, int loadchars, int mergeseqs, int
 		*/
 		if(seqsize==0){
 			printf("EMPTY\n");
+			free(seqname);
 			continue;
 		}
 		if ((minlength!=0) && (seqsize<minlength)) {
 			printf("(%u bp) TOO SHORT\n",seqsize);
+			free(seqname);
 			seqlen-=seqsize;
+			if(loadchars){
+				if(mergeseqs && numseqs!=0){ // discard the separator too
+					seqlen--;
+					maxseqlen=seqlen; // to allocate space and to add the separator again in the next sequence
+					seqchars[seqlen]='\0';
+				} else free(seqchars);
+			}
 			continue;
 		}
 		if(seqlen==UINT_MAX){
@@ -209,13 +231,8 @@ int LoadSequencesFromFile(char *inputfilename, int loadchars, int mergeseqs, int
 		numseqs++;
 		seq=AddNewSequence(); // new sequence ; sets numSequences++
 		seq->size=seqsize;
-		seq->order=numSequences;
-		seq->name=(char *)malloc((desclen+1)*sizeof(char));
-		fsetpos(file,&startpos); // restore file position
-		k=0;
-		while((c=fgetc(file))!=EOF && c!='\n' && c!='\r') (seq->name)[k++]=c;
-		(seq->name)[k]='\0';
-		fgetpos(file,&startpos);
+		seq->order=numseqsinfile;
+		seq->name=seqname;
 		seq->sourcefilepos=startpos;
 		seq->fileid=numFiles;
 		//seq->sourcefilename=inputfilename;
@@ -246,7 +263,6 @@ int LoadSequencesFromFile(char *inputfilename, int loadchars, int mergeseqs, int
 			*/
 			//seq->sourcefile=fopen(inputfilename,"r");
 			//fsetpos(seq->sourcefile,&startpos);
-			while(c!=EOF && c!='>') c=fgetc(file);
 		}
 		printf("OK\n");
 		fflush(stdout);
@@ -272,7 +288,7 @@ int LoadSequencesFromFile(char *inputfilename, int loadchars, int mergeseqs, int
 void LoadSequenceChars(Sequence *seq){
 	FILE *file;
 	unsigned int i;
-	char c;
+	int c;
 	if((seq->chars)!=NULL) return;
 	file=seqFiles[(seq->fileid)];
 	//if((seq->chars)!=NULL || (seq->sourcefilename)==NULL) return;
@@ -294,10 +310,27 @@ void LoadSequenceChars(Sequence *seq){
 	i=0;
 	while((c=fgetc(file))!='>' && c!=EOF){
 		c=charsTable[(unsigned char)c];
-		if(c!=0) (seq->chars)[i++]=c;
+		if(c!=0 && i<(seq->size)) (seq->chars)[i++]=(char)c;
 	}
 	(seq->chars)[i]='\0';
 	//fclose(file);
+}
+
+// Loads the letters of the sequence exactly as they are in the file (with lowercase letters and with all the ambiguity codes)
+// NOTE: the size is always the same as when using LoadSequenceChars(), as long as the option to discard 'N's was not set
+void LoadOriginalSequenceChars(Sequence *seq){
+	FILE *file;
+	unsigned int i;
+	int c;
+	FreeSequenceChars(seq);
+	file=seqFiles[(seq->fileid)];
+	fsetpos(file,&(seq->sourcefilepos));
+	(seq->chars)=(char *)malloc(((size_t)(seq->size)+1)*sizeof(char));
+	i=0;
+	while((c=fgetc(file))!='>' && c!=EOF && i<(seq->size)){
+		if((c>='A' && c<='Z') || (c>='a' && c<='z')) (seq->chars)[i++]=(char)c;
+	}
+	(seq->chars)[i]='\0';
 }
 
 void FreeSequenceChars(Sequence *seq){
@@ -317,6 +350,12 @@ int GetSeqIdFromMergedSeqsPos(unsigned int *pos){
 	}
 	(*pos)-=mergedSeqsStartPos[leftseq];
 	return leftseq;
+}
+
+// Returns the size of one of the sequences that were merged
+unsigned int GetMergedSeqSize(int seqid){
+	if(seqid!=(numMergedSeqs-1)) return (mergedSeqsStartPos[(seqid+1)]-mergedSeqsStartPos[seqid]-1); // do not count the separator
+	return ((allSequences[0]->size)-mergedSeqsStartPos[seqid]); // the first sequence has the size of all of them together
 }
 
 int GetSeqIdFromSeqName(char *seqname){
@@ -410,21 +449,19 @@ void SortSequences(int *seqsizes, int *sortedseqs, int numseqs){
 	}
 }
 
-void ReverseComplementSequence(char *text, int textsize){
-	int posleft, posright;
-	char charleft, charright;
-	for(posleft=0,posright=(textsize-1);posleft<=posright;posleft++,posright--){
-		charleft=text[posleft];
-		charright=text[posright];
-		if(charleft=='A') charleft='T';
-		else if(charleft=='C') charleft='G';
-		else if(charleft=='G') charleft='C';
-		else if(charleft=='T') charleft='A';
-		if(charright=='A') charright='T';
-		else if(charright=='C') charright='G';
-		else if(charright=='G') charright='C';
-		else if(charright=='T') charright='A';
-		text[posleft]=charright;
+// NOTE: supports the ambiguity codes too, and keeps the lowercase letters
+void ReverseComplementSequence(char *text, unsigned int textsize){
+	static const char letters[]="ACGTURYKMBDHVacgturykmbdhv";
+	static const char complements[]="TGCAAYRMKVHDBtgcaayrmkvhdb";
+	char table[256], charleft;
+	unsigned int posleft, posright;
+	int i;
+	for(i=0;i<256;i++) table[i]=(char)i; // all the other letters do not change
+	for(i=0;letters[i]!='\0';i++) table[(unsigned char)letters[i]]=complements[i];
+	for(posleft=0,posright=textsize;posleft<posright;posleft++){
+		posright--;
+		charleft=table[(unsigned char)text[posleft]];
+		text[posleft]=table[(unsigned char)text[posright]]; // if both are the same letter, it is only changed once
 		text[posright]=charleft;
 	}
 }

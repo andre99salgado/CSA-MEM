@@ -1,0 +1,17 @@
+# Compiled programs
+/csa-mem
+/csa-mem-debug
+/slaMEM
+/slaMEM-debug
+/tests/test_index
+*.o
+*.dSYM/
+__pycache__/
+
+# Files created when the programs are used
+*-rotated.fasta
+*-aligned.fasta
+*-rotated.dnd
+*-mems.txt
+/reproduce/downloads/
+/reproduce/results/

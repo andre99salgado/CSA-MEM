@@ -1,6 +1,5 @@
-FILE *debugfile;
-
 char* AppendToBasename(char *filename, char *extra);
+int IsSameFile(char *filename1, char *filename2);
 char *NormalizeSeqName(char *name, int mode);
 int ParseArgument(int numargs, char** arglist, char *optionchars, int parse);
 int ParseNumber(char *numberstring);

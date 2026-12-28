@@ -1,44 +1,43 @@
-CC        = gcc -g -Wall
-EXEC      = slaMEM
-CFLAGS    = -Wall -Wextra -Wunused -mpopcnt -g
-CDEBUG    = -g -ggdb -fno-inline -dH -DGDB
-COPTIMIZE = -Wuninitialized -O9 -fomit-frame-pointer
-CLIBS     = -lm
+# slaMEM : finds the exact matches between sequences (linear or circular)
+#
+# Usage:
+#   make         compiles the program
+#   make test    compiles and tests the program (needs Python 3)
+#   make debug   compiles the program without any optimizations (slaMEM-debug)
+#   make clean   deletes everything that was compiled
 
-CSRCS     = $(wildcard src/*.c)
-CHDRS     = $(wildcard src/*.h)
-TXTS      = $(wildcard *.txt README* LICENSE*)
-SCRIPTS   = $(wildcard Makefile* *.sh *.py)
+CFLAGS   ?= -O3
+WARNINGS  = -Wall -Wextra
+LDLIBS   += -lm
+PYTHON   ?= python3
 
-NAME	:= "slaMEM"
-VERSION	:= $(shell sed -n 's/.*VERSION \"\(.*\)\".*/\1/p' src/slamem.c)
-CPUARCH	:= $(shell uname -m)
+COMMON    = src/memsearch.c src/circular.c src/bwtindex.c src/lcparray.c src/packednumbers.c src/sequence.c src/tools.c
+SLAMEM    = src/slamem.c src/graphics.c src/bitmap.c $(COMMON)
+TESTINDEX = tests/test_index.c src/memsearch.c src/circular.c src/bwtindex.c src/lcparray.c src/packednumbers.c
+HEADERS   = $(wildcard src/*.h)
 
-ifeq ($(MAKECMDGOALS),debug)
-	CFLAGS += $(CDEBUG)
-	EXEC   := $(addsuffix -debug, $(EXEC))
-else ifeq ($(MAKECMDGOALS),pack)
-	EXEC   := $(addsuffix -v$(VERSION), $(EXEC))
-else
-	CFLAGS += $(COPTIMIZE)
-endif
+.PHONY: all test test-index test-slamem debug clean
 
-.PHONY: all clean pack
+all: slaMEM
 
-all: clean bin
+slaMEM: $(SLAMEM) $(HEADERS)
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(WARNINGS) $(SLAMEM) -o $@ $(LDFLAGS) $(LDLIBS)
 
-debug: all
+tests/test_index: $(TESTINDEX) $(HEADERS)
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(WARNINGS) -Isrc $(TESTINDEX) -o $@ $(LDFLAGS) $(LDLIBS)
 
-bin:
-	@echo :: Compiling \"$(NAME) v$(VERSION)\" \($(CPUARCH)\) ...
-	$(CC) $(CFLAGS) $(CSRCS) -o $(EXEC) $(CLIBS)
-	@echo :: Done
+test: test-index test-slamem
+
+test-index: tests/test_index
+	./tests/test_index 20000
+
+test-slamem: slaMEM
+	$(PYTHON) tests/test_slamem.py ./slaMEM
+
+debug: slaMEM-debug
+
+slaMEM-debug: $(SLAMEM) $(HEADERS)
+	$(CC) $(CPPFLAGS) -g -O0 $(WARNINGS) $(SLAMEM) -o $@ $(LDFLAGS) $(LDLIBS)
 
 clean:
-	@echo :: Cleaning up ...
-	@rm -f $(EXEC) $(EXEC)-debug $(EXEC)-v$(VERSION).tar.gz
-
-pack:
-	@echo :: Packing files ...
-	tar -cvzhf $(EXEC).tar.gz $(CSRCS) $(CHDRS) $(TXTS) $(SCRIPTS)
-	@echo :: Done
+	rm -f slaMEM slaMEM-debug tests/test_index

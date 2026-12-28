@@ -19,9 +19,9 @@
 #include <limits.h>
 #include "bitmap.h"
 
-#define CHAR_WIDTH 5
-#define CHAR_HEIGHT 6
-#define CHAR_SPACE 2
+#define LETTER_WIDTH 5
+#define LETTER_HEIGHT 6
+#define LETTER_SPACE 2
 #define ALPHABET_SIZE 95
 const unsigned int alphabet[] = { // least significant bit is the upper left pixel, and so on
 	0x00000000, // (space)
@@ -141,18 +141,18 @@ void InitColors(){
 void DrawChar(char c, int x, int y, uint8_t color){
 	unsigned int charpixels;
 	unsigned int i, j;
-	c-=32; // convert char code to position in alphabet array
-	if(c>ALPHABET_SIZE) c=ALPHABET_SIZE; // invalid char
+	if(c>=32 && c<(32+ALPHABET_SIZE)) c-=32; // convert char code to position in alphabet array
+	else c=ALPHABET_SIZE; // invalid char
 	charpixels=alphabet[(int)c];
-	j=CHAR_HEIGHT;
+	j=LETTER_HEIGHT;
 	while(j--){ // all rows
-		i=CHAR_WIDTH;
+		i=LETTER_WIDTH;
 		while(i--){ // all columns of each row
 			if(charpixels & 1u) drawPoint(x,y,color);
 			charpixels>>=1;
 			x++;
 		}
-		x-=CHAR_WIDTH;
+		x-=LETTER_WIDTH;
 		y++;
 	} // draw from left to right, and top to bottom
 }
@@ -160,7 +160,7 @@ void DrawChar(char c, int x, int y, uint8_t color){
 void DrawString(char *s, int maxchars, int x, int y, uint8_t color){
 	while((*s)!='\0' && maxchars!=0){
 		DrawChar((*s),x,y,color);
-		x+=(CHAR_WIDTH+CHAR_SPACE);
+		x+=(LETTER_WIDTH+LETTER_SPACE);
 		s++;
 		maxchars--;
 	}
@@ -188,7 +188,7 @@ int CharsCount(char *string){
 void DrawNumber(int number, int x, int y, uint8_t color){
 	int n,d,m;
 	n=DigitsCount(number); // print number centered
-	n=( n*CHAR_WIDTH + (n-1)*CHAR_SPACE )/2;
+	n=( n*LETTER_WIDTH + (n-1)*LETTER_SPACE )/2;
 	if(x>n) x-=n;
 	else x=1;
 	n=number;
@@ -201,7 +201,7 @@ void DrawNumber(int number, int x, int y, uint8_t color){
 	while(d>0){
 		m = (n/d); // from 0 to 9
 		DrawChar((char)(48+m),x,y,color); // draw char corresponding to this digit
-		x+=(CHAR_WIDTH+CHAR_SPACE);
+		x+=(LETTER_WIDTH+LETTER_SPACE);
 		n -= (m*d);
 		d /= 10;
 	}
@@ -249,11 +249,11 @@ void InitializeRefAlignmentImage(int *seqsizes, int numseqs){
 	int max_seq_width, num_digits, mark_pos, mark_number;
 	int i, n;
 	double step;
-	v_margin=(2*CHAR_HEIGHT);
-	h_margin=(2*CHAR_WIDTH);
-	seqs_space=(2*CHAR_HEIGHT);
-	seqs_height=(5*CHAR_HEIGHT);
-	header_height=(2*CHAR_HEIGHT+2*CHAR_SPACE);
+	v_margin=(2*LETTER_HEIGHT);
+	h_margin=(2*LETTER_WIDTH);
+	seqs_space=(2*LETTER_HEIGHT);
+	seqs_height=(5*LETTER_HEIGHT);
+	header_height=(2*LETTER_HEIGHT+2*LETTER_SPACE);
 	img_width=1024;
 	img_height=( 2*v_margin + header_height + numseqs*seqs_height + (numseqs-1)*seqs_space ); // top/bottom margins, position marks, all seqs, space between seqs
 	initializeBitmap(img_width,img_height,0);
@@ -261,7 +261,7 @@ void InitializeRefAlignmentImage(int *seqsizes, int numseqs){
 	max_seq_size=seqsizes[0];
 	for(i=1;i<num_seqs;i++) if(seqsizes[i]>max_seq_size) max_seq_size=seqsizes[i]; // get size of longest seq
 	num_digits=DigitsCount(max_seq_size);
-	pos_per_pixel=( (double)(max_seq_size) / (double)(img_width-2*h_margin-(num_digits*(CHAR_WIDTH+CHAR_SPACE)/2)) );
+	pos_per_pixel=( (double)(max_seq_size) / (double)(img_width-2*h_margin-(num_digits*(LETTER_WIDTH+LETTER_SPACE)/2)) );
 	seqs_width=(int *)malloc(num_seqs*sizeof(int));
 	seqs_start_y=(int *)malloc(num_seqs*sizeof(int));
 	seqs_pixels_block_size=(int **)malloc(num_seqs*sizeof(int *));
@@ -302,13 +302,13 @@ void InitializeRefAlignmentImage(int *seqsizes, int numseqs){
 	DrawArrowTip((h_margin+seqs_width[0]-1),(seqs_start_y[0]),3,((seqs_height/2)-1),(+1),color_white);
 	DrawArrowTip((h_margin),(seqs_start_y[0]+(seqs_height/2)+1),3,((seqs_height/2)-1),(-1),color_white);
 	DrawNumber(1,(h_margin),(v_margin),color_black); // print left pos number
-	DrawVerticalLine((h_margin),(v_margin+CHAR_HEIGHT+CHAR_SPACE),CHAR_HEIGHT,color_black);
+	DrawVerticalLine((h_margin),(v_margin+LETTER_HEIGHT+LETTER_SPACE),LETTER_HEIGHT,color_black);
 	max_seq_width=(int)ceil(((double)max_seq_size)/pos_per_pixel);
 	DrawNumber(max_seq_size,(h_margin+max_seq_width-1),(v_margin),color_black); // print right pos number
-	DrawVerticalLine((h_margin+max_seq_width-1),(v_margin+CHAR_HEIGHT+CHAR_SPACE),CHAR_HEIGHT,color_black);
-	i=(num_digits*CHAR_WIDTH+(num_digits-1)*CHAR_SPACE); // space occupied by each number
+	DrawVerticalLine((h_margin+max_seq_width-1),(v_margin+LETTER_HEIGHT+LETTER_SPACE),LETTER_HEIGHT,color_black);
+	i=(num_digits*LETTER_WIDTH+(num_digits-1)*LETTER_SPACE); // space occupied by each number
 	n=(max_seq_width-i); // space available to print numbers without the numbers already at both ends
-	i+=CHAR_WIDTH; // each number needs a space after it
+	i+=LETTER_WIDTH; // each number needs a space after it
 	i=(n/i); // how many numbers can be printed in that space
 	n=(max_seq_size/(i+1)); // shortest interval between consecutive marks so that numbers do not overlap
 	i=1; // interval between marks
@@ -319,23 +319,28 @@ void InitializeRefAlignmentImage(int *seqsizes, int numseqs){
 		if(i>=n) break;
 		i=2*i; // x10
 	}
-	n=(h_margin+max_seq_width-(num_digits*(CHAR_WIDTH+CHAR_SPACE))); // last valid position before overlapping with left number
+	n=(h_margin+max_seq_width-(num_digits*(LETTER_WIDTH+LETTER_SPACE))); // last valid position before overlapping with left number
 	mark_number=i;
 	while((mark_pos=(int)floor(((double)mark_number)/pos_per_pixel))<n){ // print marks
 		DrawNumber(mark_number,(h_margin+mark_pos),(v_margin),color_black);
-		DrawVerticalLine((h_margin+mark_pos),(v_margin+CHAR_HEIGHT+CHAR_SPACE),CHAR_HEIGHT,color_black);
+		DrawVerticalLine((h_margin+mark_pos),(v_margin+LETTER_HEIGHT+LETTER_SPACE),LETTER_HEIGHT,color_black);
 		mark_number+=i;
 	}
-	DrawHorizontalLine((h_margin),(v_margin+CHAR_HEIGHT+CHAR_SPACE+(CHAR_HEIGHT/2)),(max_seq_width),color_black);
+	DrawHorizontalLine((h_margin),(v_margin+LETTER_HEIGHT+LETTER_SPACE+(LETTER_HEIGHT/2)),(max_seq_width),color_black);
 }
 
 // NOTE: negative size means the block is in the reverse strand, but the position always refer to the forward strand
 void DrawRefAlignmentBlock(int seqpos, int refpos, int size, int seqid){
-	int endpos, strand;
+	int endpos, strand, step;
 	if(size<0){
 		strand=1;
 		size=(-size);
-	} else strand=0;
+		refpos+=(size-1); // the beginning of the block in the sequence corresponds to its end in the reference
+		step=(-1);
+	} else {
+		strand=0;
+		step=(+1);
+	}
 	endpos=(int)floor(((double)(seqpos+size-1))/pos_per_pixel);
 	seqpos=(int)floor(((double)(seqpos))/pos_per_pixel);
 	refpos=(int)floor(((double)(refpos))/pos_per_pixel);
@@ -344,24 +349,24 @@ void DrawRefAlignmentBlock(int seqpos, int refpos, int size, int seqid){
 			DrawVerticalLine((h_margin+seqpos),seqs_start_y[seqid],seqs_height,ref_pixels_colors[strand][refpos]);
 			seqs_pixels_block_size[seqid][seqpos]=size;
 		}
-		refpos++;
+		if((refpos+step)>=0 && (refpos+step)<seqs_width[0]) refpos+=step; // because of the rounding, the block can have one more pixel than the reference
 	}
 }
 
 void FinalizeRefAlignmentImage(char **seqnames, char *imagefilename){
 	int i, n, m;
 	n=CharsCount(seqnames[0]);
-	m=(seqs_width[0]-2*CHAR_WIDTH)/(CHAR_WIDTH+CHAR_SPACE); // max chars to print inside seq box
+	m=(seqs_width[0]-2*LETTER_WIDTH)/(LETTER_WIDTH+LETTER_SPACE); // max chars to print inside seq box
 	if(n>m) n=m;
-	DrawFilledRectangle((h_margin+(seqs_width[0]/2)-((n*CHAR_WIDTH+(n-1)*CHAR_SPACE)/2)-1),(seqs_start_y[0]+(seqs_height/2)-(CHAR_HEIGHT/2)-1),(n*(CHAR_WIDTH+CHAR_SPACE)-CHAR_SPACE+2),(CHAR_HEIGHT+2),color_white);
-	DrawString(seqnames[0],n,(h_margin+(seqs_width[0]/2)-((n*CHAR_WIDTH+(n-1)*CHAR_SPACE)/2)),(seqs_start_y[0]+(seqs_height/2)-(CHAR_HEIGHT/2)),color_black);
+	DrawFilledRectangle((h_margin+(seqs_width[0]/2)-((n*LETTER_WIDTH+(n-1)*LETTER_SPACE)/2)-1),(seqs_start_y[0]+(seqs_height/2)-(LETTER_HEIGHT/2)-1),(n*(LETTER_WIDTH+LETTER_SPACE)-LETTER_SPACE+2),(LETTER_HEIGHT+2),color_white);
+	DrawString(seqnames[0],n,(h_margin+(seqs_width[0]/2)-((n*LETTER_WIDTH+(n-1)*LETTER_SPACE)/2)),(seqs_start_y[0]+(seqs_height/2)-(LETTER_HEIGHT/2)),color_black);
 	for(i=1;i<num_seqs;i++){
 		n=CharsCount(seqnames[i]);
-		m=(seqs_width[i]-2*CHAR_WIDTH)/(CHAR_WIDTH+CHAR_SPACE); // max chars to print inside seq box
+		m=(seqs_width[i]-2*LETTER_WIDTH)/(LETTER_WIDTH+LETTER_SPACE); // max chars to print inside seq box
 		if(m<0) m=0;
 		if(n>m) n=m;
-		DrawFilledRectangle((h_margin+CHAR_WIDTH-1),(seqs_start_y[i]+(seqs_height/2)-(CHAR_HEIGHT/2)-1),(n*(CHAR_WIDTH+CHAR_SPACE)-CHAR_SPACE+2),(CHAR_HEIGHT+2),color_white);
-		DrawString(seqnames[i],n,(h_margin+CHAR_WIDTH),(seqs_start_y[i]+(seqs_height/2)-(CHAR_HEIGHT/2)),color_black);
+		DrawFilledRectangle((h_margin+LETTER_WIDTH-1),(seqs_start_y[i]+(seqs_height/2)-(LETTER_HEIGHT/2)-1),(n*(LETTER_WIDTH+LETTER_SPACE)-LETTER_SPACE+2),(LETTER_HEIGHT+2),color_white);
+		DrawString(seqnames[i],n,(h_margin+LETTER_WIDTH),(seqs_start_y[i]+(seqs_height/2)-(LETTER_HEIGHT/2)),color_black);
 		free(seqs_pixels_block_size[i]);
 	}
 	free(seqs_pixels_block_size);
@@ -394,25 +399,25 @@ void CreateGlobalMap(unsigned int startpos, unsigned int endpos, unsigned int nu
 	margindim=(2*rowheight); // side and top margins with size 2 times the row thickness
 	refheight=(2*rowheight); // height of the reference in pixels
 	imgwidth=1024; // fixed image width
-	imgheight=( 2*margindim + 2*CHAR_HEIGHT + refheight + 2*numrows*rowheight ); // top margins, position markers, reference, and all rows with a spacing before
+	imgheight=( 2*margindim + 2*LETTER_HEIGHT + refheight + 2*numrows*rowheight ); // top margins, position markers, reference, and all rows with a spacing before
 	initializeBitmap((int)imgwidth,(int)imgheight,2);
 	k=DigitsCount(endpos+1); // make room to print half of a position number on both ends
-	refwidth=( imgwidth - 2*( margindim + k*(CHAR_WIDTH+CHAR_SPACE)/2 ) ); // width of the reference in pixels
+	refwidth=( imgwidth - 2*( margindim + k*(LETTER_WIDTH+LETTER_SPACE)/2 ) ); // width of the reference in pixels
 	posperpixel=(((double)numpos)/((double)refwidth)); // number of ref positions represented by each pixel
-	startx=( margindim + (k*(CHAR_WIDTH+CHAR_SPACE))/2 ); // where to start drawing from
+	startx=( margindim + (k*(LETTER_WIDTH+LETTER_SPACE))/2 ); // where to start drawing from
 	starty=margindim;
 	color=BLACK;
 	x=startx;
 	y=starty;
 	DrawNumber((startpos+1),(x-1),y,color); // print left pos number
-	DrawVerticalLine((x-1),(y+CHAR_HEIGHT+CHAR_HEIGHT/2),(CHAR_HEIGHT/2),color);
+	DrawVerticalLine((x-1),(y+LETTER_HEIGHT+LETTER_HEIGHT/2),(LETTER_HEIGHT/2),color);
 	x=(imgwidth-startx);
 	DrawNumber((endpos+1),x,y,color); // print right pos number
-	DrawVerticalLine(x,(y+CHAR_HEIGHT+CHAR_HEIGHT/2),(CHAR_HEIGHT/2),color);
-	j=(unsigned int)floor(posperpixel*(double)(refwidth-k*(CHAR_WIDTH+CHAR_SPACE))); // last middle position that can have a marked number
-	k=( k*CHAR_WIDTH + (k-1)*CHAR_SPACE ); // space occupied by each number
+	DrawVerticalLine(x,(y+LETTER_HEIGHT+LETTER_HEIGHT/2),(LETTER_HEIGHT/2),color);
+	j=(unsigned int)floor(posperpixel*(double)(refwidth-k*(LETTER_WIDTH+LETTER_SPACE))); // last middle position that can have a marked number
+	k=( k*LETTER_WIDTH + (k-1)*LETTER_SPACE ); // space occupied by each number
 	n=( refwidth - k ); // space available to print numbers without the numbers already at both ends
-	k+=CHAR_WIDTH; // each number needs a space after it
+	k+=LETTER_WIDTH; // each number needs a space after it
 	k=(n/k); // how many numbers can be printed in that space
 	n=(endpos-startpos+1); // total number of positions
 	n=(n/(k+1)); // how many positions can go between each mark (minimum)
@@ -430,7 +435,7 @@ void CreateGlobalMap(unsigned int startpos, unsigned int endpos, unsigned int nu
 	i=k;
 	while(i<j){ // print marks
 		DrawNumber(i,x,y,color);
-		DrawVerticalLine(x,(y+CHAR_HEIGHT+CHAR_HEIGHT/2),(CHAR_HEIGHT/2),color);
+		DrawVerticalLine(x,(y+LETTER_HEIGHT+LETTER_HEIGHT/2),(LETTER_HEIGHT/2),color);
 		x+=n;
 		i+=k;
 	}
