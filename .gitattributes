@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.pptx binary
+# The original files are kept without any changes
+datasets/*.txt -text
