@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the following paper."
+title: "CSA-MEM"
+abstract: "Rotates circular DNA sequences so that all of them start at the same place, to prepare them for multiple sequence alignment."
+type: software
+version: 1.0.0
+license: GPL-3.0-only
+repository-code: "https://github.com/andre99salgado/CSA-MEM"
+keywords:
+  - bioinformatics
+  - circular DNA
+  - multiple sequence alignment
+  - maximal exact matches
+  - FM-Index
+authors:
+  - given-names: André
+    family-names: Salgado
+    orcid: "https://orcid.org/0000-0002-2940-0767"
+  - given-names: Francisco
+    family-names: Fernandes
+    orcid: "https://orcid.org/0000-0003-2546-2669"
+  - given-names: Ana Teresa
+    family-names: Freitas
+    orcid: "https://orcid.org/0000-0002-2997-5990"
+preferred-citation:
+  type: conference-paper
+  title: "CSA-MEM: Enhancing Circular DNA Multiple Alignment Through Text Indexing Algorithms"
+  authors:
+    - given-names: André
+      family-names: Salgado
+      orcid: "https://orcid.org/0000-0002-2940-0767"
+    - given-names: Francisco
+      family-names: Fernandes
+      orcid: "https://orcid.org/0000-0003-2546-2669"
+    - given-names: Ana Teresa
+      family-names: Freitas
+      orcid: "https://orcid.org/0000-0002-2997-5990"
+  collection-title: "Bioinformatics Research and Applications. ISBRA 2023"
+  collection-type: proceedings
+  conference:
+    name: "19th International Symposium on Bioinformatics Research and Applications (ISBRA 2023)"
+  publisher:
+    name: "Springer, Singapore"
+  volume: 14248
+  start: 509
+  end: 517
+  year: 2023
+  doi: 10.1007/978-981-99-7074-2_41

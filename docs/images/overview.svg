@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="title">What CSA-MEM does</title>
+<desc id="desc">Three circular genomes with the same regions A, B, C and D were cut at different places, so these regions are in different columns of their files. After CSA-MEM, the three sequences start at the same place and all the regions are in the same columns.</desc>
+<rect x="0.5" y="0.5" width="959" height="359" rx="8" fill="#ffffff" stroke="#d9d9d9"/>
+<text x="28.0" y="36.0" font-size="16" fill="#191919" font-weight="600" text-anchor="start">Circular genomes</text>
+<text x="28.0" y="56.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="start">cut at any place to be saved in a file</text>
+<text x="268.0" y="36.0" font-size="16" fill="#191919" font-weight="600" text-anchor="start">As downloaded</text>
+<text x="268.0" y="56.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="start">the same regions are in different columns</text>
+<text x="648.0" y="36.0" font-size="16" fill="#191919" font-weight="600" text-anchor="start">After CSA-MEM</text>
+<text x="648.0" y="56.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="start">all the sequences start at the same place</text>
+<text x="28.0" y="123.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="start">Genome 1</text>
+<path d="M129.00 91.02 A27 27 0 0 1 149.43 134.43" fill="none" stroke="#257de0" stroke-width="12"/>
+<path d="M148.15 135.97 A27 27 0 0 1 120.61 143.97" fill="none" stroke="#f47230" stroke-width="12"/>
+<path d="M118.71 143.35 A27 27 0 0 1 103.16 107.42" fill="none" stroke="#00b894" stroke-width="12"/>
+<path d="M104.01 105.61 A27 27 0 0 1 127.00 91.02" fill="none" stroke="#f2a600" stroke-width="12"/>
+<line x1="143.5" y1="114.0" x2="166.7" y2="108.1" stroke="#ffffff" stroke-width="6"/>
+<line x1="143.5" y1="114.0" x2="166.7" y2="108.1" stroke="#191919" stroke-width="2" stroke-dasharray="4 2.5"/>
+<text x="177.4" y="109.3" font-size="12" fill="#191919" font-weight="400" text-anchor="middle">cut</text>
+<text x="28.0" y="209.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="start">Genome 2</text>
+<path d="M129.00 177.02 A27 27 0 0 1 149.43 220.43" fill="none" stroke="#257de0" stroke-width="12"/>
+<path d="M148.15 221.97 A27 27 0 0 1 120.61 229.97" fill="none" stroke="#f47230" stroke-width="12"/>
+<path d="M118.71 229.35 A27 27 0 0 1 103.16 193.42" fill="none" stroke="#00b894" stroke-width="12"/>
+<path d="M104.01 191.61 A27 27 0 0 1 127.00 177.02" fill="none" stroke="#f2a600" stroke-width="12"/>
+<line x1="112.8" y1="208.9" x2="90.0" y2="216.4" stroke="#ffffff" stroke-width="6"/>
+<line x1="112.8" y1="208.9" x2="90.0" y2="216.4" stroke="#191919" stroke-width="2" stroke-dasharray="4 2.5"/>
+<text x="79.5" y="223.8" font-size="12" fill="#191919" font-weight="400" text-anchor="middle">cut</text>
+<text x="28.0" y="295.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="start">Genome 3</text>
+<path d="M129.00 263.02 A27 27 0 0 1 149.43 306.43" fill="none" stroke="#257de0" stroke-width="12"/>
+<path d="M148.15 307.97 A27 27 0 0 1 120.61 315.97" fill="none" stroke="#f47230" stroke-width="12"/>
+<path d="M118.71 315.35 A27 27 0 0 1 103.16 279.42" fill="none" stroke="#00b894" stroke-width="12"/>
+<path d="M104.01 277.61 A27 27 0 0 1 127.00 263.02" fill="none" stroke="#f2a600" stroke-width="12"/>
+<line x1="119.4" y1="276.5" x2="106.6" y2="256.2" stroke="#ffffff" stroke-width="6"/>
+<line x1="119.4" y1="276.5" x2="106.6" y2="256.2" stroke="#191919" stroke-width="2" stroke-dasharray="4 2.5"/>
+<text x="100.7" y="250.9" font-size="12" fill="#191919" font-weight="400" text-anchor="middle">cut</text>
+<rect x="269.0" y="106.0" width="40.0" height="24" rx="4" fill="#257de0"/>
+<text x="289.0" y="123.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="middle">A</text>
+<rect x="311.0" y="106.0" width="51.2" height="24" rx="4" fill="#f47230"/>
+<text x="336.6" y="123.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">B</text>
+<rect x="364.2" y="106.0" width="73.6" height="24" rx="4" fill="#00b894"/>
+<text x="401.0" y="123.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">C</text>
+<rect x="439.8" y="106.0" width="48.4" height="24" rx="4" fill="#f2a600"/>
+<text x="464.0" y="123.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">D</text>
+<rect x="490.2" y="106.0" width="56.8" height="24" rx="4" fill="#257de0"/>
+<text x="518.6" y="123.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="middle">A</text>
+<rect x="649.0" y="106.0" width="98.8" height="24" rx="4" fill="#257de0"/>
+<text x="698.4" y="123.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="middle">A</text>
+<rect x="749.8" y="106.0" width="51.2" height="24" rx="4" fill="#f47230"/>
+<text x="775.4" y="123.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">B</text>
+<rect x="803.0" y="106.0" width="73.6" height="24" rx="4" fill="#00b894"/>
+<text x="839.8" y="123.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">C</text>
+<rect x="878.6" y="106.0" width="48.4" height="24" rx="4" fill="#f2a600"/>
+<text x="902.8" y="123.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">D</text>
+<rect x="269.0" y="192.0" width="31.6" height="24" rx="4" fill="#00b894"/>
+<text x="284.8" y="209.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">C</text>
+<rect x="302.6" y="192.0" width="48.4" height="24" rx="4" fill="#f2a600"/>
+<text x="326.8" y="209.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">D</text>
+<rect x="353.0" y="192.0" width="98.8" height="24" rx="4" fill="#257de0"/>
+<text x="402.4" y="209.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="middle">A</text>
+<rect x="453.8" y="192.0" width="51.2" height="24" rx="4" fill="#f47230"/>
+<text x="479.4" y="209.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">B</text>
+<rect x="507.0" y="192.0" width="40.0" height="24" rx="4" fill="#00b894"/>
+<text x="527.0" y="209.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">C</text>
+<rect x="649.0" y="192.0" width="98.8" height="24" rx="4" fill="#257de0"/>
+<text x="698.4" y="209.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="middle">A</text>
+<rect x="749.8" y="192.0" width="51.2" height="24" rx="4" fill="#f47230"/>
+<text x="775.4" y="209.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">B</text>
+<rect x="803.0" y="192.0" width="73.6" height="24" rx="4" fill="#00b894"/>
+<text x="839.8" y="209.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">C</text>
+<rect x="878.6" y="192.0" width="48.4" height="24" rx="4" fill="#f2a600"/>
+<text x="902.8" y="209.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">D</text>
+<rect x="269.0" y="278.0" width="23.2" height="24" rx="4" fill="#f2a600"/>
+<text x="280.6" y="295.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">D</text>
+<rect x="294.2" y="278.0" width="98.8" height="24" rx="4" fill="#257de0"/>
+<text x="343.6" y="295.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="middle">A</text>
+<rect x="395.0" y="278.0" width="51.2" height="24" rx="4" fill="#f47230"/>
+<text x="420.6" y="295.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">B</text>
+<rect x="448.2" y="278.0" width="73.6" height="24" rx="4" fill="#00b894"/>
+<text x="485.0" y="295.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">C</text>
+<rect x="523.8" y="278.0" width="23.2" height="24" rx="4" fill="#f2a600"/>
+<text x="535.4" y="295.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">D</text>
+<rect x="649.0" y="278.0" width="98.8" height="24" rx="4" fill="#257de0"/>
+<text x="698.4" y="295.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="middle">A</text>
+<rect x="749.8" y="278.0" width="51.2" height="24" rx="4" fill="#f47230"/>
+<text x="775.4" y="295.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">B</text>
+<rect x="803.0" y="278.0" width="73.6" height="24" rx="4" fill="#00b894"/>
+<text x="839.8" y="295.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">C</text>
+<rect x="878.6" y="278.0" width="48.4" height="24" rx="4" fill="#f2a600"/>
+<text x="902.8" y="295.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">D</text>
+<line x1="572" y1="204" x2="616" y2="204" stroke="#5f5f5f" stroke-width="2"/>
+<path d="M614 197 L626 204 L614 211 Z" fill="#5f5f5f"/>
+<text x="599.0" y="188.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">csa-mem</text>
+<line x1="645" y1="92" x2="645" y2="316" stroke="#191919" stroke-width="2" stroke-dasharray="4 2.5"/>
+<text x="645.0" y="334.0" font-size="12" fill="#191919" font-weight="400" text-anchor="middle">chosen start</text>
+</svg>
