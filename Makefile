@@ -5,13 +5,13 @@ CDEBUG    = -g -ggdb -fno-inline -dH -DGDB
 COPTIMIZE = -Wuninitialized -O9 -fomit-frame-pointer
 CLIBS     = -lm
 
-CSRCS     = $(wildcard *.c)
-CHDRS     = $(wildcard *.h)
+CSRCS     = $(wildcard src/*.c)
+CHDRS     = $(wildcard src/*.h)
 TXTS      = $(wildcard *.txt README* LICENSE*)
 SCRIPTS   = $(wildcard Makefile* *.sh *.py)
 
 NAME	:= "slaMEM"
-VERSION	:= $(shell sed -n 's/.*VERSION \"\(.*\)\".*/\1/p' slamem.c)
+VERSION	:= $(shell sed -n 's/.*VERSION \"\(.*\)\".*/\1/p' src/slamem.c)
 CPUARCH	:= $(shell uname -m)
 
 ifeq ($(MAKECMDGOALS),debug)
