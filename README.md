@@ -14,7 +14,19 @@ A circular sequence has no beginning, so it has to be cut somewhere to be saved 
 
 ## Installation
 
-It only needs a C compiler and `make`, on Linux or macOS (on Windows, use WSL):
+CSA-MEM works on Linux and macOS (on Windows, use WSL). There are two ways to install it.
+
+### With conda
+
+The package is in [Bioconda](https://bioconda.github.io), and nothing has to be compiled:
+
+```bash
+conda install -c conda-forge -c bioconda csa-mem
+```
+
+### From the source code
+
+It only needs a C compiler and `make`:
 
 ```bash
 git clone https://github.com/andre99salgado/CSA-MEM.git
@@ -25,16 +37,9 @@ sudo make install
 
 The last command is optional. It copies the program to `/usr/local/bin`, so that you can use `csa-mem` in any folder. If you do not have administrator permissions, use `make install PREFIX=$HOME/.local` instead. If you prefer not to install it, write `./csa-mem` instead of `csa-mem` in the examples below.
 
-<!-- When the package is accepted in Bioconda, delete this line and the last line of this comment.
-
-Or, if you use [conda](https://bioconda.github.io), without compiling anything:
-
-```bash
-conda install -c conda-forge -c bioconda csa-mem
-```
--->
-
 ## Quick start
+
+This example uses a file of this repository. If you installed CSA-MEM with conda, [download the repository](https://github.com/andre99salgado/CSA-MEM/archive/refs/heads/main.zip) first, and run the commands inside its folder:
 
 ```bash
 csa-mem datasets/Primates.txt

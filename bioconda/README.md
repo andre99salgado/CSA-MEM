@@ -47,7 +47,7 @@ Bioconda identifies each version by the checksum of its archive, so do not chang
    @BiocondaBot please add label
    ```
 
-5. After it is accepted, the package can be installed in a few hours. Then, add the installation with conda to the main `README.md` (the text is already there, inside a comment).
+5. After it is accepted, the package can be installed in a few hours, with the command of the main [README.md](../README.md#with-conda).
 
 ## 3. Next versions
 
