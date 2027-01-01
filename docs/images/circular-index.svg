@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="title">Circular FM-Index of TGCCTTTG</title>
+<desc id="desc">The letters of TGCCTTTG are in a circle. Its eight rotations are sorted alphabetically, and their last letters are the BWT, GCTTGTTC. The pattern TGT is searched from its last letter to the first one: T is in rows 5 to 8, GT is in row 4, and TGT is in row 6, which is the rotation that starts at position 7. This occurrence goes from the end to the beginning of the sequence.</desc>
+<rect x="0.5" y="0.5" width="959" height="399" rx="8" fill="#ffffff" stroke="#d9d9d9"/>
+<text x="28.0" y="36.0" font-size="16" fill="#191919" font-weight="600" text-anchor="start">Circular sequence</text>
+<text x="28.0" y="56.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="start">TGT goes around the end</text>
+<circle cx="118" cy="205" r="64" fill="none" stroke="#e6e6e6" stroke-width="30"/>
+<path d="M54.0 205.0 A64 64 0 0 1 163.3 159.7" fill="none" stroke="#257de0" stroke-width="30"/>
+<text x="142.5" y="151.9" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="152.8" y="124.9" font-size="11" fill="#5f5f5f" font-weight="400" text-anchor="middle">1</text>
+<text x="177.1" y="186.5" font-size="17" fill="#191919" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">G</text>
+<text x="202.1" y="174.2" font-size="11" fill="#5f5f5f" font-weight="400" text-anchor="middle">2</text>
+<text x="177.1" y="235.5" font-size="17" fill="#191919" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C</text>
+<text x="202.1" y="243.8" font-size="11" fill="#5f5f5f" font-weight="400" text-anchor="middle">3</text>
+<text x="142.5" y="270.1" font-size="17" fill="#191919" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C</text>
+<text x="152.8" y="293.1" font-size="11" fill="#5f5f5f" font-weight="400" text-anchor="middle">4</text>
+<text x="93.5" y="270.1" font-size="17" fill="#191919" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="83.2" y="293.1" font-size="11" fill="#5f5f5f" font-weight="400" text-anchor="middle">5</text>
+<text x="58.9" y="235.5" font-size="17" fill="#191919" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="33.9" y="243.8" font-size="11" fill="#5f5f5f" font-weight="400" text-anchor="middle">6</text>
+<text x="58.9" y="186.5" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="33.9" y="174.2" font-size="11" fill="#5f5f5f" font-weight="400" text-anchor="middle">7</text>
+<text x="93.5" y="151.9" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">G</text>
+<text x="83.2" y="124.9" font-size="11" fill="#5f5f5f" font-weight="400" text-anchor="middle">8</text>
+<line x1="118.0" y1="107.0" x2="118.0" y2="161.0" stroke="#191919" stroke-width="2" stroke-dasharray="4 2.5"/>
+<text x="118.0" y="99.0" font-size="12" fill="#191919" font-weight="400" text-anchor="middle">cut</text>
+<text x="262.0" y="36.0" font-size="16" fill="#191919" font-weight="600" text-anchor="start">Sorted rotations</text>
+<text x="262.0" y="56.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="start">the last letters are the BWT</text>
+<text x="286.0" y="92.0" font-size="12" fill="#5f5f5f" font-weight="400" text-anchor="middle">row</text>
+<text x="330.0" y="92.0" font-size="12" fill="#5f5f5f" font-weight="400" text-anchor="middle">position</text>
+<text x="560.0" y="92.0" font-size="12" fill="#191919" font-weight="600" text-anchor="middle">BWT</text>
+<rect x="546.0" y="98.0" width="28.0" height="252.0" rx="4" fill="#fff1d6"/>
+<text x="286.0" y="122.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="middle">1</text>
+<text x="330.0" y="122.0" font-size="13" fill="#191919" font-weight="400" text-anchor="middle">3</text>
+<text x="376.0" y="122.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C</text>
+<text x="402.0" y="122.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C</text>
+<text x="428.0" y="122.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="454.0" y="122.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="480.0" y="122.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="506.0" y="122.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">G</text>
+<text x="532.0" y="122.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="560.0" y="122.0" font-size="16" fill="#191919" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">G</text>
+<text x="286.0" y="153.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="middle">2</text>
+<text x="330.0" y="153.0" font-size="13" fill="#191919" font-weight="400" text-anchor="middle">4</text>
+<text x="376.0" y="153.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C</text>
+<text x="402.0" y="153.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="428.0" y="153.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="454.0" y="153.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="480.0" y="153.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">G</text>
+<text x="506.0" y="153.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="532.0" y="153.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">G</text>
+<text x="560.0" y="153.0" font-size="16" fill="#191919" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C</text>
+<text x="286.0" y="184.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="middle">3</text>
+<text x="330.0" y="184.0" font-size="13" fill="#191919" font-weight="400" text-anchor="middle">2</text>
+<text x="376.0" y="184.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">G</text>
+<text x="402.0" y="184.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C</text>
+<text x="428.0" y="184.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C</text>
+<text x="454.0" y="184.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="480.0" y="184.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="506.0" y="184.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="532.0" y="184.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">G</text>
+<text x="560.0" y="184.0" font-size="16" fill="#191919" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="286.0" y="215.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="middle">4</text>
+<text x="330.0" y="215.0" font-size="13" fill="#191919" font-weight="400" text-anchor="middle">8</text>
+<text x="376.0" y="215.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">G</text>
+<text x="402.0" y="215.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="428.0" y="215.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">G</text>
+<text x="454.0" y="215.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C</text>
+<text x="480.0" y="215.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C</text>
+<text x="506.0" y="215.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="532.0" y="215.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="560.0" y="215.0" font-size="16" fill="#191919" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="286.0" y="246.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="middle">5</text>
+<text x="330.0" y="246.0" font-size="13" fill="#191919" font-weight="400" text-anchor="middle">1</text>
+<text x="376.0" y="246.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="402.0" y="246.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">G</text>
+<text x="428.0" y="246.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C</text>
+<text x="454.0" y="246.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C</text>
+<text x="480.0" y="246.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="506.0" y="246.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="532.0" y="246.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="560.0" y="246.0" font-size="16" fill="#191919" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">G</text>
+<text x="286.0" y="277.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="middle">6</text>
+<text x="330.0" y="277.0" font-size="13" fill="#191919" font-weight="400" text-anchor="middle">7</text>
+<text x="376.0" y="277.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="402.0" y="277.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">G</text>
+<text x="428.0" y="277.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="454.0" y="277.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">G</text>
+<text x="480.0" y="277.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C</text>
+<text x="506.0" y="277.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C</text>
+<text x="532.0" y="277.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="560.0" y="277.0" font-size="16" fill="#191919" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="286.0" y="308.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="middle">7</text>
+<text x="330.0" y="308.0" font-size="13" fill="#191919" font-weight="400" text-anchor="middle">6</text>
+<text x="376.0" y="308.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="402.0" y="308.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="428.0" y="308.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">G</text>
+<text x="454.0" y="308.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="480.0" y="308.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">G</text>
+<text x="506.0" y="308.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C</text>
+<text x="532.0" y="308.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C</text>
+<text x="560.0" y="308.0" font-size="16" fill="#191919" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="286.0" y="339.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="middle">8</text>
+<text x="330.0" y="339.0" font-size="13" fill="#191919" font-weight="400" text-anchor="middle">5</text>
+<text x="376.0" y="339.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="402.0" y="339.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="428.0" y="339.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="454.0" y="339.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">G</text>
+<text x="480.0" y="339.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<text x="506.0" y="339.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">G</text>
+<text x="532.0" y="339.0" font-size="16" fill="#191919" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C</text>
+<text x="560.0" y="339.0" font-size="16" fill="#191919" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">C</text>
+<text x="632.0" y="36.0" font-size="16" fill="#191919" font-weight="600" text-anchor="start">Search of TGT</text>
+<text x="632.0" y="56.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="start">from the last letter to the first one</text>
+<text x="680.0" y="92.0" font-size="15" fill="#191919" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<rect x="652.0" y="104.0" width="56.0" height="26.0" rx="4" fill="#e6e6e6"/>
+<text x="680.0" y="122.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"></text>
+<rect x="652.0" y="135.0" width="56.0" height="26.0" rx="4" fill="#e6e6e6"/>
+<text x="680.0" y="153.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"></text>
+<rect x="652.0" y="166.0" width="56.0" height="26.0" rx="4" fill="#e6e6e6"/>
+<text x="680.0" y="184.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"></text>
+<rect x="652.0" y="197.0" width="56.0" height="26.0" rx="4" fill="#e6e6e6"/>
+<text x="680.0" y="215.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"></text>
+<rect x="652.0" y="228.0" width="56.0" height="26.0" rx="4" fill="#257de0"/>
+<text x="680.0" y="246.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<rect x="652.0" y="259.0" width="56.0" height="26.0" rx="4" fill="#257de0"/>
+<text x="680.0" y="277.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<rect x="652.0" y="290.0" width="56.0" height="26.0" rx="4" fill="#257de0"/>
+<text x="680.0" y="308.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<rect x="652.0" y="321.0" width="56.0" height="26.0" rx="4" fill="#257de0"/>
+<text x="680.0" y="339.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">T</text>
+<line x1="714.0" y1="224.0" x2="738.0" y2="224.0" stroke="#5f5f5f" stroke-width="2"/>
+<path d="M736 217 L748 224 L736 231 Z" fill="#5f5f5f"/>
+<text x="780.0" y="92.0" font-size="15" fill="#191919" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GT</text>
+<rect x="752.0" y="104.0" width="56.0" height="26.0" rx="4" fill="#e6e6e6"/>
+<text x="780.0" y="122.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"></text>
+<rect x="752.0" y="135.0" width="56.0" height="26.0" rx="4" fill="#e6e6e6"/>
+<text x="780.0" y="153.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"></text>
+<rect x="752.0" y="166.0" width="56.0" height="26.0" rx="4" fill="#e6e6e6"/>
+<text x="780.0" y="184.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"></text>
+<rect x="752.0" y="197.0" width="56.0" height="26.0" rx="4" fill="#257de0"/>
+<text x="780.0" y="215.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">GT</text>
+<rect x="752.0" y="228.0" width="56.0" height="26.0" rx="4" fill="#e6e6e6"/>
+<text x="780.0" y="246.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"></text>
+<rect x="752.0" y="259.0" width="56.0" height="26.0" rx="4" fill="#e6e6e6"/>
+<text x="780.0" y="277.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"></text>
+<rect x="752.0" y="290.0" width="56.0" height="26.0" rx="4" fill="#e6e6e6"/>
+<text x="780.0" y="308.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"></text>
+<rect x="752.0" y="321.0" width="56.0" height="26.0" rx="4" fill="#e6e6e6"/>
+<text x="780.0" y="339.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"></text>
+<line x1="814.0" y1="224.0" x2="838.0" y2="224.0" stroke="#5f5f5f" stroke-width="2"/>
+<path d="M836 217 L848 224 L836 231 Z" fill="#5f5f5f"/>
+<text x="880.0" y="92.0" font-size="15" fill="#191919" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">TGT</text>
+<rect x="852.0" y="104.0" width="56.0" height="26.0" rx="4" fill="#e6e6e6"/>
+<text x="880.0" y="122.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"></text>
+<rect x="852.0" y="135.0" width="56.0" height="26.0" rx="4" fill="#e6e6e6"/>
+<text x="880.0" y="153.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"></text>
+<rect x="852.0" y="166.0" width="56.0" height="26.0" rx="4" fill="#e6e6e6"/>
+<text x="880.0" y="184.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"></text>
+<rect x="852.0" y="197.0" width="56.0" height="26.0" rx="4" fill="#e6e6e6"/>
+<text x="880.0" y="215.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"></text>
+<rect x="852.0" y="228.0" width="56.0" height="26.0" rx="4" fill="#e6e6e6"/>
+<text x="880.0" y="246.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"></text>
+<rect x="852.0" y="259.0" width="56.0" height="26.0" rx="4" fill="#257de0"/>
+<text x="880.0" y="277.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">TGT</text>
+<rect x="852.0" y="290.0" width="56.0" height="26.0" rx="4" fill="#e6e6e6"/>
+<text x="880.0" y="308.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"></text>
+<rect x="852.0" y="321.0" width="56.0" height="26.0" rx="4" fill="#e6e6e6"/>
+<text x="880.0" y="339.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"></text>
+<text x="632.0" y="378.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="start">found in row 6, which is position 7 of the sequence</text>
+</svg>

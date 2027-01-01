@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="title">Start chosen by the user</title>
+<desc id="desc">The chosen gene is found in sequence 1. It is between two matches with the other sequence, so its expected place in the other sequence is between the same two matches. If the next 50 letters are similar, that is the start. If not, it is searched up to 100 letters before and after, and then in the entire sequence and both strands. If it is not found, the sequence is marked with a question mark.</desc>
+<rect x="0.5" y="0.5" width="959" height="329" rx="8" fill="#ffffff" stroke="#d9d9d9"/>
+<text x="28.0" y="36.0" font-size="16" fill="#191919" font-weight="600" text-anchor="start">1. Find the expected place</text>
+<text x="28.0" y="56.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="start">using the matches around the chosen start</text>
+<text x="28.0" y="117.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="start">Sequence 1</text>
+<rect x="128.0" y="108.0" width="320.0" height="8.0" rx="2" fill="#e6e6e6"/>
+<text x="28.0" y="213.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="start">Another one</text>
+<rect x="128.0" y="204.0" width="320.0" height="8.0" rx="2" fill="#e6e6e6"/>
+<path d="M156.0 124 L226.0 124 L252.0 196 L182.0 196 Z" fill="#bdbdbd" fill-opacity="0.35"/>
+<path d="M336.0 124 L406.0 124 L428.0 196 L358.0 196 Z" fill="#bdbdbd" fill-opacity="0.35"/>
+<rect x="156.0" y="100.0" width="70.0" height="24.0" rx="4" fill="#bdbdbd"/>
+<text x="191.0" y="117.0" font-size="12" fill="#191919" font-weight="400" text-anchor="middle">match</text>
+<rect x="336.0" y="100.0" width="70.0" height="24.0" rx="4" fill="#bdbdbd"/>
+<text x="371.0" y="117.0" font-size="12" fill="#191919" font-weight="400" text-anchor="middle">match</text>
+<rect x="182.0" y="196.0" width="70.0" height="24.0" rx="4" fill="#bdbdbd"/>
+<text x="217.0" y="213.0" font-size="12" fill="#191919" font-weight="400" text-anchor="middle">match</text>
+<rect x="358.0" y="196.0" width="70.0" height="24.0" rx="4" fill="#bdbdbd"/>
+<text x="393.0" y="213.0" font-size="12" fill="#191919" font-weight="400" text-anchor="middle">match</text>
+<rect x="254.0" y="100.0" width="62.0" height="24.0" rx="4" fill="#257de0"/>
+<text x="285.0" y="117.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="middle">gene</text>
+<rect x="278.0" y="196.0" width="62.0" height="24.0" rx="4" fill="#ffffff" stroke="#257de0" stroke-width="2" stroke-dasharray="4 2.5"/>
+<text x="309.0" y="213.0" font-size="14" fill="#257de0" font-weight="600" text-anchor="middle">?</text>
+<line x1="253.0" y1="86.0" x2="253.0" y2="132.0" stroke="#191919" stroke-width="2" stroke-dasharray="4 2.5"/>
+<line x1="277.0" y1="188.0" x2="277.0" y2="234.0" stroke="#191919" stroke-width="2" stroke-dasharray="4 2.5"/>
+<text x="253.0" y="80.0" font-size="12" fill="#191919" font-weight="400" text-anchor="middle">chosen start</text>
+<text x="277.0" y="250.0" font-size="12" fill="#191919" font-weight="400" text-anchor="middle">expected place</text>
+<line x1="480.0" y1="24.0" x2="480.0" y2="306.0" stroke="#d9d9d9" stroke-width="1"/>
+<text x="508.0" y="36.0" font-size="16" fill="#191919" font-weight="600" text-anchor="start">2. Check it</text>
+<text x="508.0" y="56.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="start">and search the start elsewhere if it is not there</text>
+<rect x="508.0" y="78.0" width="256.0" height="34.0" rx="6" fill="#f3f3f3"/>
+<text x="636.0" y="100.0" font-size="13" fill="#191919" font-weight="400" text-anchor="middle">Are the next 50 letters similar?</text>
+<line x1="770.0" y1="95.0" x2="802.0" y2="95.0" stroke="#5f5f5f" stroke-width="2"/>
+<path d="M800 88 L812 95 L800 102 Z" fill="#5f5f5f"/>
+<text x="790.0" y="87.0" font-size="11" fill="#5f5f5f" font-weight="400" text-anchor="middle">yes</text>
+<text x="820.0" y="100.0" font-size="13" fill="#191919" font-weight="600" text-anchor="start">start here</text>
+<line x1="636.0" y1="114.0" x2="636.0" y2="130.0" stroke="#5f5f5f" stroke-width="2"/>
+<path d="M630.0 128 L636.0 138 L642.0 128 Z" fill="#5f5f5f"/>
+<text x="646.0" y="131.0" font-size="11" fill="#5f5f5f" font-weight="400" text-anchor="start">no</text>
+<rect x="508.0" y="140.0" width="256.0" height="34.0" rx="6" fill="#f3f3f3"/>
+<text x="636.0" y="162.0" font-size="13" fill="#191919" font-weight="400" text-anchor="middle">Is it up to 100 letters away?</text>
+<line x1="770.0" y1="157.0" x2="802.0" y2="157.0" stroke="#5f5f5f" stroke-width="2"/>
+<path d="M800 150 L812 157 L800 164 Z" fill="#5f5f5f"/>
+<text x="790.0" y="149.0" font-size="11" fill="#5f5f5f" font-weight="400" text-anchor="middle">yes</text>
+<text x="820.0" y="162.0" font-size="13" fill="#191919" font-weight="600" text-anchor="start">move it there</text>
+<line x1="636.0" y1="176.0" x2="636.0" y2="192.0" stroke="#5f5f5f" stroke-width="2"/>
+<path d="M630.0 190 L636.0 200 L642.0 190 Z" fill="#5f5f5f"/>
+<text x="646.0" y="193.0" font-size="11" fill="#5f5f5f" font-weight="400" text-anchor="start">no</text>
+<rect x="508.0" y="202.0" width="256.0" height="34.0" rx="6" fill="#f3f3f3"/>
+<text x="636.0" y="224.0" font-size="13" fill="#191919" font-weight="400" text-anchor="middle">Is it anywhere else, in both strands?</text>
+<line x1="770.0" y1="219.0" x2="802.0" y2="219.0" stroke="#5f5f5f" stroke-width="2"/>
+<path d="M800 212 L812 219 L800 226 Z" fill="#5f5f5f"/>
+<text x="790.0" y="211.0" font-size="11" fill="#5f5f5f" font-weight="400" text-anchor="middle">yes</text>
+<text x="820.0" y="224.0" font-size="13" fill="#191919" font-weight="600" text-anchor="start">move it there</text>
+<line x1="636.0" y1="238.0" x2="636.0" y2="254.0" stroke="#5f5f5f" stroke-width="2"/>
+<path d="M630.0 252 L636.0 262 L642.0 252 Z" fill="#5f5f5f"/>
+<text x="646.0" y="255.0" font-size="11" fill="#5f5f5f" font-weight="400" text-anchor="start">no</text>
+<rect x="508.0" y="264.0" width="256.0" height="34.0" rx="6" fill="#fff1d6"/>
+<text x="636.0" y="286.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">mark the sequence with (?)</text>
+</svg>

@@ -133,12 +133,14 @@ If you find another problem, please [open an issue](https://github.com/andre99sa
 
 ## How it works
 
+![The four steps of CSA-MEM: find the exact matches, keep the common blocks, find the heaviest chain, and cut all the sequences](docs/images/steps.svg)
+
 1. The circular FM-Index of the first sequence is used to find all the maximal exact matches (MEMs) between it and each one of the others, including the ones that go from the end to the beginning of the sequences.
 2. The parts of the first sequence that have matches in all the others are the *common blocks*.
 3. The heaviest chain of common blocks that are in the same circular order, and at similar distances, in all the sequences is found.
 4. All the sequences are cut at the beginning of that chain.
 
-This is explained in more detail in [docs/how-it-works.md](docs/how-it-works.md). The matches are found with a new version of [slaMEM](https://github.com/fjdf/slaMEM) that supports circular sequences. It is also compiled by `make` and can be used alone, as explained in [docs/slamem.md](docs/slamem.md).
+Each algorithm is explained with figures and examples in [docs/how-it-works.md](docs/how-it-works.md). The matches are found with a new version of [slaMEM](https://github.com/fjdf/slaMEM) that supports circular sequences. It is also compiled by `make` and can be used alone, as explained in [docs/slamem.md](docs/slamem.md).
 
 ## Folders
 

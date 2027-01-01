@@ -2,6 +2,8 @@
 
 This page explains the algorithm of CSA-MEM and what changed since the [paper](https://doi.org/10.1007/978-981-99-7074-2_41). The names between parentheses are the files and functions of the source code where each step is implemented.
 
+![The four steps of CSA-MEM: find the exact matches, keep the common blocks, find the heaviest chain, and cut all the sequences](images/steps.svg)
+
 - [Circular FM-Index](#circular-fm-index)
 - [Matches between the first sequence and the others](#matches-between-the-first-sequence-and-the-others)
 - [Common blocks](#common-blocks)
@@ -13,12 +15,20 @@ This page explains the algorithm of CSA-MEM and what changed since the [paper](h
 
 ## Circular FM-Index
 
-The first sequence is the reference. All the exact matches between it and the other sequences are found with an FM-Index, which is a compressed index of all the suffixes of a text. But a circular sequence has rotations instead of suffixes. The slides of this example are also in [circular-fm-index.pptx](circular-fm-index.pptx):
+The first sequence is the reference. All the exact matches between it and the other sequences are found with an FM-Index, which is a compressed index of all the suffixes of a text. But a circular sequence has rotations instead of suffixes. This is the index of the circular sequence `TGCCTTTG`:
 
-<img width="1297" alt="Slide 1 of the example of a circular FM-Index" src="https://github.com/andre99salgado/CSA-MEM/assets/61476040/2b3db5b8-3e75-405b-b810-ee5d8d04978a">
-<img width="1323" alt="Slide 2 of the example of a circular FM-Index" src="https://github.com/andre99salgado/CSA-MEM/assets/61476040/a2fd7f95-ef86-4ccf-abc1-413ed4eccf93">
-<img width="1302" alt="Slide 3 of the example of a circular FM-Index" src="https://github.com/andre99salgado/CSA-MEM/assets/61476040/a5be80e0-ba15-4c09-bc26-09bcec12acd4">
-<img width="1300" alt="Slide 4 of the example of a circular FM-Index" src="https://github.com/andre99salgado/CSA-MEM/assets/61476040/8c78ea56-0841-4876-93b5-b940476b3c18">
+![The sorted rotations of TGCCTTTG, their last letters, and the three steps of the search of TGT](images/circular-index.svg)
+
+All the rotations are sorted alphabetically, and the last letter of each one is saved. These letters are the *Burrows-Wheeler transform* (BWT), and only them and a small sample of the positions have to be kept. Since all the rotations that start with the same letters are together, the occurrences of a pattern are always an interval of rows.
+
+The pattern is searched from its last letter to the first one. In each step, a letter *c* is added to the left of the pattern, and its new interval is calculated only with the BWT:
+
+```
+first = (letters of the sequence smaller than c) + (number of c in the BWT before the row first) + 1
+last  = (letters of the sequence smaller than c) + (number of c in the BWT up to the row last)
+```
+
+For example, the interval of `T` has the rows 5 to 8. There are 2 letters smaller than `G`, one `G` in the BWT before the row 5, and two up to the row 8. So, the interval of `GT` goes from 2+1+1 = 4 to 2+2 = 4. In the same way, the interval of `TGT` only has the row 6, which is the rotation that starts at the position 7. This occurrence goes from the end to the beginning of the sequence, so an index of a linear sequence would not find it. There is another example in the slides [circular-fm-index.pptx](circular-fm-index.pptx).
 
 To create this index in linear time, the program uses the following property: if a text starts at its (alphabetically) smallest rotation, the order of its suffixes is exactly the same as the order of its rotations. So, the reference is first converted to its smallest rotation ([circular.c](../src/circular.c)), the suffixes are sorted with the same fast algorithm that slaMEM already used for linear sequences, and then the terminator symbol is removed from the index ([bwtindex.c](../src/bwtindex.c), [lcparray.c](../src/lcparray.c)).
 
@@ -35,6 +45,9 @@ If less than half of a sequence is covered by large matches, its reverse complem
 ## Common blocks
 
 A common block is a part of the reference that has a match in all the other sequences (`FindCommonBlocks`):
+
+![The common blocks are the parts of the first sequence that are covered by the matches of all the others](images/common-blocks.svg)
+
 
 1. The parts of the reference that are covered by the MEMs of all the sequences are marked, and the MEMs are trimmed to these parts.
 2. Sometimes, the same part of the reference has matches in several places of another sequence, or the opposite. Then, only the most significant match is kept, so that each position of the reference corresponds to a single position in each sequence. The most significant matches are the ones that belong to the heaviest chain of matches between the two sequences.
@@ -80,15 +93,26 @@ return heaviest_chain(L)
 
 The *heaviest common increasing subsequence* is the heaviest chain of blocks that are in the same circular order in all the sequences (`FindHeaviestChain`). The weight of a chain is the number of letters of its blocks, minus a cost for the distances between consecutive blocks that are not the same in all the sequences. That cost is small (logarithmic) if the distances are similar, and becomes larger than the weight of the blocks if they are very different.
 
-For example, here the blocks A, B, C and E are chosen, because D is not in the same order in the last sequence:
+![The chain A, B, C, E is in the same order in the three sequences and weighs 23, and the chain A, B, D weighs 21](images/heaviest-chain.svg)
 
-| Sequence | Order of the blocks |
-| --- | --- |
-| 1 | **A** **B** **C** D **E** |
-| 2 | **A** **B** D **C** **E** |
-| 3 | **A** **B** **C** **E** D |
+In this example, D is heavier than C, but it is before C in the second sequence and after E in the third one. So, the heaviest chain with the same order in all the sequences is A, B, C and E.
+
+The blocks are processed in the order of the reference. For each one, the program chooses the heaviest of the previous chains that can be extended with it:
+
+```
+for each block i:
+    weight[i] = size[i]
+    for each previous block j that is before i in all the sequences, at similar distances:
+        if weight[j] - cost(j,i) + size[i] > weight[i]:
+            weight[i] = weight[j] - cost(j,i) + size[i]
+            previous[i] = j
+```
+
+The chain that ends in the block with the largest weight is the heaviest one, and its other blocks are found by following `previous`. The sequences are circular, so the program goes around the reference three times, and a chain can continue from the end to the beginning of the sequences. To be fast, only the last 100 blocks are tested as the previous one.
 
 ## Place where the sequences are cut
+
+![The sequences are cut at the block that comes after the variable region, and so this region stays at their end](images/cut.svg)
 
 If the chain does not go all around the sequences, they are cut at its first block. If it does, all its blocks could be the first one. The chosen block is the one that is followed, but not preceded, by blocks at the same distances in all the sequences (`SetFirstBlock`). In this way, the most variable region stays at the end of the sequences, where its gaps do not disturb the alignment.
 
@@ -104,6 +128,9 @@ The new position of a sequence is marked with `(?)` if one of these things happe
 ## Start chosen by the user
 
 With the option `-s`, there do not have to exist any common blocks, because each sequence is only compared with the first one (`FindChosenRotation`):
+
+![The expected place is found with the matches around the chosen start, and then it is checked](images/chosen-start.svg)
+
 
 1. If the start is a gene, it is searched in both strands of the first sequence with the algorithm of Myers, which finds the place with fewer differences (letters that are different, missing or extra), up to 40% of the size of the gene ([alignment.c](../src/alignment.c)). To be sure that this similarity does not exist only by chance, it must have clearly fewer differences than the same gene written backwards, which has the same letters but no biological meaning. If there are several versions of the gene, the most similar one is used.
 2. The heaviest chain of matches that goes around the first sequence and each one of the others is found.

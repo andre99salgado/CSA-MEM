@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="title">Heaviest common chain</title>
+<desc id="desc">Five blocks with weights A 8, B 7, C 5, D 6 and E 3. Their order is ABCDE in sequence 1, ABDCE in sequence 2 and ABCED in sequence 3. The chain A, B, C, E is in the same order in all of them and weighs 23. The chain A, B, D weighs 21.</desc>
+<rect x="0.5" y="0.5" width="959" height="359" rx="8" fill="#ffffff" stroke="#d9d9d9"/>
+<text x="28.0" y="36.0" font-size="16" fill="#191919" font-weight="600" text-anchor="start">Heaviest common chain</text>
+<text x="28.0" y="56.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="start">the number in each block is its weight, and the lines join the blocks of the chain</text>
+<path d="M153.7 114 L303.7 114 L303.7 158 L153.7 158 Z" fill="#257de0" fill-opacity="0.22"/>
+<path d="M351.1 114 L484.1 114 L484.1 158 L351.1 158 Z" fill="#f47230" fill-opacity="0.22"/>
+<path d="M531.5 114 L630.5 114 L793.9 158 L694.9 158 Z" fill="#00b894" fill-opacity="0.22"/>
+<path d="M841.3 114 L906.3 114 L906.3 158 L841.3 158 Z" fill="#7c4ddb" fill-opacity="0.22"/>
+<path d="M153.7 186 L303.7 186 L303.7 230 L153.7 230 Z" fill="#257de0" fill-opacity="0.22"/>
+<path d="M351.1 186 L484.1 186 L484.1 230 L351.1 230 Z" fill="#f47230" fill-opacity="0.22"/>
+<path d="M694.9 186 L793.9 186 L630.5 230 L531.5 230 Z" fill="#00b894" fill-opacity="0.22"/>
+<path d="M841.3 186 L906.3 186 L742.9 230 L677.9 230 Z" fill="#7c4ddb" fill-opacity="0.22"/>
+<text x="28.0" y="105.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="start">Sequence 1</text>
+<rect x="130.0" y="96.0" width="800.0" height="8.0" rx="2" fill="#e6e6e6"/>
+<line x1="303.7" y1="100.0" x2="351.1" y2="100.0" stroke="#191919" stroke-width="2"/>
+<line x1="484.1" y1="100.0" x2="531.5" y2="100.0" stroke="#191919" stroke-width="2"/>
+<line x1="630.5" y1="100.0" x2="841.3" y2="100.0" stroke="#191919" stroke-width="2"/>
+<rect x="153.7" y="86.0" width="150.0" height="28.0" rx="4" fill="#257de0"/>
+<text x="228.7" y="105.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="middle">A 8</text>
+<rect x="351.1" y="86.0" width="133.0" height="28.0" rx="4" fill="#f47230"/>
+<text x="417.6" y="105.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">B 7</text>
+<rect x="531.5" y="86.0" width="99.0" height="28.0" rx="4" fill="#00b894"/>
+<text x="581.0" y="105.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">C 5</text>
+<rect x="677.9" y="86.0" width="116.0" height="28.0" rx="4" fill="#ffffff" stroke="#9a9a9a" stroke-dasharray="3 2"/>
+<text x="735.9" y="105.0" font-size="13" fill="#5f5f5f" font-weight="600" text-anchor="middle">D 6</text>
+<rect x="841.3" y="86.0" width="65.0" height="28.0" rx="4" fill="#7c4ddb"/>
+<text x="873.8" y="105.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="middle">E 3</text>
+<text x="28.0" y="177.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="start">Sequence 2</text>
+<rect x="130.0" y="168.0" width="800.0" height="8.0" rx="2" fill="#e6e6e6"/>
+<line x1="303.7" y1="172.0" x2="351.1" y2="172.0" stroke="#191919" stroke-width="2"/>
+<line x1="484.1" y1="172.0" x2="694.9" y2="172.0" stroke="#191919" stroke-width="2"/>
+<line x1="793.9" y1="172.0" x2="841.3" y2="172.0" stroke="#191919" stroke-width="2"/>
+<rect x="153.7" y="158.0" width="150.0" height="28.0" rx="4" fill="#257de0"/>
+<text x="228.7" y="177.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="middle">A 8</text>
+<rect x="351.1" y="158.0" width="133.0" height="28.0" rx="4" fill="#f47230"/>
+<text x="417.6" y="177.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">B 7</text>
+<rect x="531.5" y="158.0" width="116.0" height="28.0" rx="4" fill="#ffffff" stroke="#9a9a9a" stroke-dasharray="3 2"/>
+<text x="589.5" y="177.0" font-size="13" fill="#5f5f5f" font-weight="600" text-anchor="middle">D 6</text>
+<rect x="694.9" y="158.0" width="99.0" height="28.0" rx="4" fill="#00b894"/>
+<text x="744.4" y="177.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">C 5</text>
+<rect x="841.3" y="158.0" width="65.0" height="28.0" rx="4" fill="#7c4ddb"/>
+<text x="873.8" y="177.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="middle">E 3</text>
+<text x="28.0" y="249.0" font-size="13" fill="#5f5f5f" font-weight="400" text-anchor="start">Sequence 3</text>
+<rect x="130.0" y="240.0" width="800.0" height="8.0" rx="2" fill="#e6e6e6"/>
+<line x1="303.7" y1="244.0" x2="351.1" y2="244.0" stroke="#191919" stroke-width="2"/>
+<line x1="484.1" y1="244.0" x2="531.5" y2="244.0" stroke="#191919" stroke-width="2"/>
+<line x1="630.5" y1="244.0" x2="677.9" y2="244.0" stroke="#191919" stroke-width="2"/>
+<rect x="153.7" y="230.0" width="150.0" height="28.0" rx="4" fill="#257de0"/>
+<text x="228.7" y="249.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="middle">A 8</text>
+<rect x="351.1" y="230.0" width="133.0" height="28.0" rx="4" fill="#f47230"/>
+<text x="417.6" y="249.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">B 7</text>
+<rect x="531.5" y="230.0" width="99.0" height="28.0" rx="4" fill="#00b894"/>
+<text x="581.0" y="249.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">C 5</text>
+<rect x="677.9" y="230.0" width="65.0" height="28.0" rx="4" fill="#7c4ddb"/>
+<text x="710.4" y="249.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="middle">E 3</text>
+<rect x="790.3" y="230.0" width="116.0" height="28.0" rx="4" fill="#ffffff" stroke="#9a9a9a" stroke-dasharray="3 2"/>
+<text x="848.3" y="249.0" font-size="13" fill="#5f5f5f" font-weight="600" text-anchor="middle">D 6</text>
+<rect x="130.0" y="304.0" width="62.0" height="22.0" rx="4" fill="#257de0"/>
+<text x="161.0" y="320.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="middle">A</text>
+<rect x="195.0" y="304.0" width="56.0" height="22.0" rx="4" fill="#f47230"/>
+<text x="223.0" y="320.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">B</text>
+<rect x="254.0" y="304.0" width="44.0" height="22.0" rx="4" fill="#00b894"/>
+<text x="276.0" y="320.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">C</text>
+<rect x="301.0" y="304.0" width="32.0" height="22.0" rx="4" fill="#7c4ddb"/>
+<text x="317.0" y="320.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="middle">E</text>
+<text x="344.0" y="320.0" font-size="14" fill="#191919" font-weight="600" text-anchor="start">= 23, the heaviest</text>
+<rect x="560.0" y="304.0" width="62.0" height="22.0" rx="4" fill="#257de0"/>
+<text x="591.0" y="320.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="middle">A</text>
+<rect x="625.0" y="304.0" width="56.0" height="22.0" rx="4" fill="#f47230"/>
+<text x="653.0" y="320.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">B</text>
+<rect x="684.0" y="304.0" width="50.0" height="22.0" rx="4" fill="#f2a600"/>
+<text x="709.0" y="320.0" font-size="13" fill="#191919" font-weight="600" text-anchor="middle">D</text>
+<text x="745.0" y="320.0" font-size="14" fill="#5f5f5f" font-weight="400" text-anchor="start">= 21, lighter</text>
+</svg>
