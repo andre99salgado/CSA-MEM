@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://github.com/andre99salgado/CSA-MEM/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: 0000000000000000000000000000000000000000000000000000000000000000
+  sha256: 658f9542f43e7ae8c846d577c0c426eea30b9f2cdb8de05d5bb2539881ff9412
 
 build:
   number: 0
