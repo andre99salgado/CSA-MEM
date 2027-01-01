@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-<title id="title">Circular FM-Index of TGCCTTTG</title>
+<title id="title">Search in the circular FM-Index of TGCCTTTG</title>
 <desc id="desc">The letters of TGCCTTTG are in a circle. Its eight rotations are sorted alphabetically, and their last letters are the BWT, GCTTGTTC. The pattern TGT is searched from its last letter to the first one: T is in rows 5 to 8, GT is in row 4, and TGT is in row 6, which is the rotation that starts at position 7. This occurrence goes from the end to the beginning of the sequence.</desc>
 <rect x="0.5" y="0.5" width="959" height="399" rx="8" fill="#ffffff" stroke="#d9d9d9"/>
 <text x="28.0" y="36.0" font-size="16" fill="#191919" font-weight="600" text-anchor="start">Circular sequence</text>

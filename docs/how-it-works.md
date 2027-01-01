@@ -15,22 +15,42 @@ This page explains the algorithm of CSA-MEM and what changed since the [paper](h
 
 ## Circular FM-Index
 
-The first sequence is the reference. All the exact matches between it and the other sequences are found with an FM-Index, which is a compressed index of all the suffixes of a text. But a circular sequence has rotations instead of suffixes. This is the index of the circular sequence `TGCCTTTG`:
+The first sequence is the reference. All the exact matches between it and the other sequences are found with an FM-Index, which is a compressed index of all the suffixes of a text. But a circular sequence has rotations instead of suffixes, so the index of CSA-MEM has all the rotations of the sequence. The examples below use the circular sequence `TGCCTTTG`, which is also the one of the slides [circular-fm-index.pptx](circular-fm-index.pptx).
 
-![The sorted rotations of TGCCTTTG, their last letters, and the three steps of the search of TGT](images/circular-index.svg)
+### What is in the index
 
-All the rotations are sorted alphabetically, and the last letter of each one is saved. These letters are the *Burrows-Wheeler transform* (BWT), and only them and a small sample of the positions have to be kept. Since all the rotations that start with the same letters are together, the occurrences of a pattern are always an interval of rows.
+![All the rotations of TGCCTTTG are written and sorted, and then their last letters are saved and counted](images/circular-index-build.svg)
 
-The pattern is searched from its last letter to the first one. In each step, a letter *c* is added to the left of the pattern, and its new interval is calculated only with the BWT:
+1. All the rotations of the sequence are written, one starting at each position. In a linear sequence, a symbol `$` would mark its end, but here there is no end.
+2. The rotations are sorted alphabetically.
+3. The last letter of each sorted rotation is saved. These letters are the *Burrows-Wheeler transform* (BWT). The number of times that each letter exists up to each row is also needed for the searches.
+
+The rotations themselves are not saved. To use less memory, the counts and the positions are only saved for some of the rows, and the others are calculated from them when they are needed.
+
+### How it is created
+
+Writing and sorting all the rotations would need too much time and memory for a genome. Programs that create the index of a linear sequence are much faster, because they sort suffixes with a method that only compares some of them, and finds the order of the others from these ones (*induced sorting*). CSA-MEM uses the same method of slaMEM, with a small change before it and another one after it:
+
+![The sequence is rotated to start at its smallest rotation, its suffixes are sorted, and then the terminator symbol is removed](images/circular-index-fast.svg)
+
+1. The sequence is rotated to start at its smallest rotation, which is the first one alphabetically ([circular.c](../src/circular.c)). Here, `TGCCTTTG` becomes `CCTTTGTG`. This does not change a circular sequence.
+2. The symbol `$` is added to the end, and the suffixes are sorted as in a linear sequence ([bwtindex.c](../src/bwtindex.c)).
+3. The first row, which is the one of the `$`, is removed, and the `$` of the BWT is replaced by the last letter of the sequence. The sizes of the common prefixes of consecutive rows, which are also used to find the matches, are corrected to continue after the end of the sequence ([lcparray.c](../src/lcparray.c)).
+
+The result is exactly the BWT of the first figure. This works because the order of two suffixes can only be different from the order of their rotations when one of them ends before any difference is found. In that case, its rotation continues with the beginning of the sequence. Since the sequence starts at its smallest rotation, nothing is smaller than that, and so this rotation comes first, as the shorter suffix did because of the `$`.
+
+### How it is searched
+
+![The sorted rotations of TGCCTTTG, their last letters, and the three steps of the search of TGT](images/circular-index-search.svg)
+
+All the rotations that start with the same letters are together, so the occurrences of a pattern are always an interval of rows. The pattern is searched from its last letter to the first one. In each step, a letter *c* is added to the left of the pattern, and its new interval is calculated only with the BWT and its counts:
 
 ```
 first = (letters of the sequence smaller than c) + (number of c in the BWT before the row first) + 1
 last  = (letters of the sequence smaller than c) + (number of c in the BWT up to the row last)
 ```
 
-For example, the interval of `T` has the rows 5 to 8. There are 2 letters smaller than `G`, one `G` in the BWT before the row 5, and two up to the row 8. So, the interval of `GT` goes from 2+1+1 = 4 to 2+2 = 4. In the same way, the interval of `TGT` only has the row 6, which is the rotation that starts at the position 7. This occurrence goes from the end to the beginning of the sequence, so an index of a linear sequence would not find it. There is another example in the slides [circular-fm-index.pptx](circular-fm-index.pptx).
-
-To create this index in linear time, the program uses the following property: if a text starts at its (alphabetically) smallest rotation, the order of its suffixes is exactly the same as the order of its rotations. So, the reference is first converted to its smallest rotation ([circular.c](../src/circular.c)), the suffixes are sorted with the same fast algorithm that slaMEM already used for linear sequences, and then the terminator symbol is removed from the index ([bwtindex.c](../src/bwtindex.c), [lcparray.c](../src/lcparray.c)).
+For example, the interval of `T` has the rows 5 to 8. There are 2 letters smaller than `G`, one `G` in the BWT before the row 5, and two up to the row 8. So, the interval of `GT` goes from 2+1+1 = 4 to 2+2 = 4. In the same way, the interval of `TGT` only has the row 6, which is the rotation that starts at the position 7. This occurrence goes from the end to the beginning of the sequence, so an index of a linear sequence would not find it.
 
 All the other sequences are also converted to their smallest rotations before being compared. This is why the result does not depend on where they were cut in the input files.
 
